@@ -573,7 +573,7 @@ function render(){
   $('#profs').innerHTML=ids.length<2?`<b>${pick(PROFILES[prof].label)}</b>`:ids.map(id=>`<button data-p="${id}" class="${id===prof?'on':''}" aria-pressed="${id===prof}">${pick(PROFILES[id].label)}</button>`).join('');
   on('#profs button',b=>{if(b.dataset.p!==prof)setProfile(b.dataset.p)},document);
   $('#bk').hidden=view.name==='home'||view.name==='login';
-  app.className=view.id?'l'+view.id[0]:'';document.body.classList.toggle('intalk',view.name==='talk');
+  app.className=view.id?'l'+view.id[0]:'';if(view.name==='unit'||view.name==='exam')loadPack('lessons');document.body.classList.toggle('intalk',view.name==='talk');
   ({home,level,unit,exam,placement,talks,talk,login})[view.name]();foot();
 }
 function progress(l){const d=l.units.filter(unitDone).length;return{d,n:l.units.length,p:Math.round(d/l.units.length*100)}}
@@ -864,6 +864,33 @@ function login(){
     b.disabled=false;b.textContent='Войти'};
   $('#skip').onclick=()=>{try{localStorage.setItem(SKIP,'1')}catch(e){}go({name:'home'})};
 }
+/* recordings play instead of the device voice when a line has one; otherwise the device voice is used */
+const PACKS={},packLoad={};
+function loadPack(n){if(!/^https?:/.test(location.protocol))return Promise.resolve();
+  return packLoad[n]=packLoad[n]||fetch('audio_'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{PACKS[n]=j})}
+const akey=s=>plain(s).replace(/לאך/g,'לך').replace(/\s+/g,' ').trim();
+function clip(s){const k=typeof s==='string'?s:'';for(const n in PACKS)if(PACKS[n][k])return PACKS[n][k];return null}
+const AUD=new Audio();AUD.preload='auto';let audToken=0;
+function playClip(b64){const tok=++audToken;return new Promise(r=>{
+  const end=ok=>{if(tok===audToken){AUD.onended=AUD.onerror=null}r(ok)};
+  AUD.onended=()=>end(true);AUD.onerror=()=>end(false);
+  try{if('speechSynthesis' in window&&speechSynthesis.speaking)speechSynthesis.cancel()}catch(e){}
+  AUD.src='data:audio/mpeg;base64,'+b64;const p=AUD.play();if(p&&p.catch)p.catch(()=>end(false))})}
+/* praise + line arrive as one text: play the two recordings one after the other */
+function clipsFor(s){const k=akey(s);if(clip(k))return[clip(k)];
+  for(const p of PRAISE){const pk=akey(p);if(k.startsWith(pk+' ')&&clip(pk)&&clip(k.slice(pk.length+1)))return[clip(pk),clip(k.slice(pk.length+1))]}
+  return null}
+async function playAll(list){for(const c of list){if(!await playClip(c))return false}return true}
+const deviceSayP=sayP,deviceSay=say;
+sayP=async s=>{const c=clipsFor(s);if(c&&await playAll(c))return;return deviceSayP(s)};
+say=s=>{const c=clipsFor(s);if(c){playAll(c).then(ok=>{if(!ok)deviceSay(s)});return}deviceSay(s)};
+/* iPhone: audio may play only after a tap has started it once */
+function unlockAudio(){document.removeEventListener('touchend',unlockAudio,true);document.removeEventListener('click',unlockAudio,true);
+  if(AUD.src)return;const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+  AUD.src='data:audio/wav;base64,'+btoa(String.fromCharCode(...b));const p=AUD.play();if(p&&p.catch)p.catch(()=>{})}
+document.addEventListener('touchend',unlockAudio,true);document.addEventListener('click',unlockAudio,true);
+loadPack('talk');
 /* ---------- Boot ---------- */
 $('#home').onclick=()=>go({name:'home'});
 $('#bk').onclick=back;
