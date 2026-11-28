@@ -101,9 +101,8 @@ input{font:500 26px Rubik,sans-serif;direction:rtl;width:100%;padding:10px 14px;
 .msg.t{align-self:flex-start;border-end-start-radius:4px}.msg.s{align-self:flex-end;background:color-mix(in srgb,var(--lv) var(--tint),var(--card));border-end-end-radius:4px}
 .msg .he{font-size:18px}
 select{font:inherit;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;max-width:100%;flex:1;min-width:0}
-.dict{display:flex;gap:8px;margin-bottom:6px}.dict input{font-size:20px;flex:1;min-width:0}.dict button{flex:none}
+.aloud{border:2px solid var(--ok)}.aloud .big2{margin:4px 0}
 .login label{display:block;margin:10px 0 4px;font-weight:500}.login input{direction:ltr;font:400 18px Rubik,Arial,sans-serif}.login .wide{margin-top:16px}
-#mic{margin-bottom:10px}
 .replies{display:grid;gap:10px}.replies button{display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:start;padding:10px 14px}.replies .he{font-size:20px}
 @media (prefers-reduced-motion:reduce){.av *,.av{animation:none!important}}
 @media (max-width:480px){.opts{grid-template-columns:1fr}.big{font-size:28px}.card{padding:14px}.logo{font-size:20px}}
@@ -804,17 +803,9 @@ function bindPicker(){const sel=$('#vsel');if(!sel)return;
   $('#vtest').onclick=()=>say('שלום, אני ביאנקה. נעים להכיר!')}
 /* without vowel marks שלך/לך are often read as masculine; spell them as they sound */
 const fem=s=>plain(s).replace(/(^|[^\u05D0-\u05EA])(ש?)לך(?![\u05D0-\u05EA])/g,(m,a,b)=>a+b+'לאך');
-const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-const SR=IOS?null:(window.SpeechRecognition||window.webkitSpeechRecognition);
-const FINALS={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
-const letters=x=>plain(x).replace(/[^\u05D0-\u05EA ]/g,'').replace(/[ךםןףץ]/g,c=>FINALS[c]).replace(/\s+/g,' ').trim();
-function sim(a,b){a=letters(a);b=letters(b);if(!a||!b)return 0;if(a===b)return 1;
-  const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
-  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
-  return 1-d[m][n]/Math.max(m,n)}
 const talkDone=d=>!!P.done['talk-'+d.id];
 function talks(){
-  app.innerHTML=`<div class="teacher">${AVATAR}<div class="bubble"><b>${TEACHER}</b><p>Привет! Я твоя учительница. Выбери разговор, и мы поговорим на иврите. Отвечай голосом 🎤 или нажимая на фразу.</p></div></div>${voicePicker()}
+  app.innerHTML=`<div class="teacher">${AVATAR}<div class="bubble"><b>${TEACHER}</b><p>Привет! Я твоя учительница. Выбери разговор, и мы поговорим на иврите. Отвечай, нажимая на фразу.</p></div></div>${voicePicker()}
   ${LEVELS.map(l=>`<h3>${l.letter} · ${l.nick}</h3><div class="units l${l.id}">${DIALOGS.filter(d=>d.lv===l.id).map(d=>`<button class="unit ${talkDone(d)?'done':''}" data-d="${d.id}"><span class="num">${talkDone(d)?'✓':d.icon}</span><span class="grow">${esc(d.t)}</span><span class="mute">›</span></button>`).join('')}</div>`).join('')}`;
   on('[data-d]',b=>go({name:'talk',id:b.dataset.d}));bindPicker();
 }
@@ -844,46 +835,17 @@ function talk(){
     const pr=praise?`<span class="praise">${esc(praise)} · ${PRAISE_RU[praise]}</span>`:'';
     await speak((praise?praise+' ':'')+s.t[0],s.t[1],pr);if(!alive())return;
     mood('');
-    box.innerHTML=`<p class="mute small">Твой ответ:</p>${SR?'<button class="primary wide" id="mic">🎤 Ответить голосом</button><div id="heard" aria-live="polite"></div>':IOS?'<form id="dict" class="dict"><input id="dt" lang="he" dir="rtl" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="🎤 скажи или напиши"><button class="primary" id="dk">OK</button></form><p class="mute small">Нажми на поле, затем на 🎤 на клавиатуре (иврит) и скажи ответ. Или просто нажми на фразу ниже.</p><div id="heard" aria-live="polite"></div>':''}<div class="replies">${shuffle(s.o).map(o=>`<button data-r="${s.o.indexOf(o)}"><span class="he">${esc(o[0])}</span><span class="mute small"><bdi dir="ltr">${esc(o[1])}</bdi></span></button>`).join('')}</div><div id="hint" aria-live="polite"></div>`;
+    box.innerHTML=`<p class="mute small">Твой ответ:</p><div class="replies">${shuffle(s.o).map(o=>`<button data-r="${s.o.indexOf(o)}"><span class="he">${esc(o[0])}</span><span class="mute small"><bdi dir="ltr">${esc(o[1])}</bdi></span></button>`).join('')}</div><div id="hint" aria-live="polite"></div>`;
     on('.replies button',async b=>{
       const o=s.o[+b.dataset.r];
-      if(o[2]){box.querySelectorAll('.replies button').forEach(x=>x.disabled=true);b.classList.add('right');addLog('s',o[0],o[1]);
-        await new Promise(r=>setTimeout(r,350));if(alive())step(i+1,pick(PRAISE));return}
+      if(o[2]){box.querySelectorAll('.replies button').forEach(x=>x.disabled=true);b.classList.add('right');addLog('s',o[0],o[1]);mood('happy');
+        /* speaking practice: the student says the right answer aloud before Bianca goes on */
+        box.innerHTML=`<div class="card aloud"><p class="mute small">🗣 Правильно! Теперь скажи эту фразу вслух:</p><div class="he big2">${esc(o[0])}</div><div class="mute small"><bdi dir="ltr">${esc(o[1])}</bdi></div><div class="row"><button class="say" data-say="${esc(o[0])}">🔊 Послушать</button><button class="primary" id="said">Сказала ›</button></div></div>`;
+        $('#said').onclick=()=>{if(alive())step(i+1,pick(PRAISE))};box.scrollIntoView({block:'nearest'});return}
       b.classList.add('wrong');b.disabled=true;mood('oops');
       $('#hint').innerHTML=`<div class="fb no">💡 ${esc(o[3])}</div>`;
       av.classList.add('talking');await sayP('כמעט. נסי שוב.');if(alive()){av.classList.remove('talking')}
     },box);
-    const dict=$('#dict');
-    if(dict)dict.onsubmit=e=>{e.preventDefault();const v=$('#dt').value.trim(),hd=$('#heard');if(!v)return;
-      let best=-1,bs=0;s.o.forEach((o,k)=>{const sc=sim(v,o[0]);if(sc>bs){bs=sc;best=k}});
-      const btn=best>=0&&box.querySelector(`[data-r="${best}"]`);
-      if(bs>=.6&&btn&&!btn.disabled){$('#dt').blur();btn.click()}
-      else hd.innerHTML=`<div class="fb no">Не поняла: <span class="he">${esc(v)}</span>. Попробуй ещё раз или нажми на фразу.</div>`;$('#dt').value=''};
-    const mic=$('#mic'),heard=$('#heard');
-    /* iPhone Safari often sends only interim results and no final one, so collect them and decide when listening ends */
-    let rec=null;
-    if(mic)mic.onclick=()=>{
-      if(rec){try{rec.stop()}catch(e){}return}
-      try{rec=new SR()}catch(e){mic.hidden=true;return}
-      const r=rec;let alts=[],failed='',done=false;
-      r.lang='he-IL';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
-      mic.textContent='⏹ Говори… (нажми, чтобы закончить)';heard.innerHTML='<p class="mute small">Слушаю…</p>';
-      const finish=()=>{if(done)return;done=true;rec=null;clearTimeout(timer);mic.textContent='🎤 Ответить голосом';
-        if(failed&&!alts.length){heard.innerHTML=`<div class="fb no">${failed}</div>`;return}
-        if(!alts.length){heard.innerHTML='<div class="fb no">Ничего не услышала. Нажми 🎤 и говори сразу, громко и чётко.</div>';return}
-        let best=-1,bs=0;for(const a of alts)s.o.forEach((o,k)=>{const sc=sim(a,o[0]);if(sc>bs){bs=sc;best=k}});
-        const btn=best>=0&&box.querySelector(`[data-r="${best}"]`);
-        if(bs>=.6&&btn&&!btn.disabled){heard.innerHTML=`<p class="mute small">Ты сказала: <span class="he">${esc(alts[0])}</span></p>`;btn.click()}
-        else heard.innerHTML=`<div class="fb no">Не расслышала: <span class="he">${esc(alts[0])}</span>. Попробуй ещё раз или нажми на ответ.</div>`};
-      r.onresult=e=>{const whole=[...e.results].map(x=>x[0].transcript).join(' ').trim();
-        const last=e.results[e.results.length-1];alts=[whole,...[...last].map(x=>x.transcript)].filter(Boolean);
-        heard.innerHTML=`<p class="mute small">Слышу: <span class="he">${esc(whole)}</span></p>`;
-        if(last.isFinal){try{r.stop()}catch(x){}finish()}};
-      r.onerror=e=>{failed=e.error==='not-allowed'||e.error==='service-not-allowed'?'Нет доступа к микрофону или к распознаванию речи. Проверь настройки iPhone: Микрофон, Распознавание речи и Диктовка.':e.error==='no-speech'?'Ничего не услышала. Нажми 🎤 и говори сразу, громко и чётко.':e.error==='network'?'Нет связи со службой распознавания. Проверь интернет.':'Не получилось распознать ('+esc(e.error||'?')+'). Попробуй ещё раз.'};
-      r.onend=finish;
-      const timer=setTimeout(()=>{try{r.stop()}catch(e){}setTimeout(finish,800)},10000);
-      try{if('speechSynthesis' in window&&speechSynthesis.speaking)speechSynthesis.cancel();r.start()}catch(e){failed='Не получилось включить микрофон.';finish()}
-    };
     box.scrollIntoView({block:'nearest'});
   }
   step(0);
