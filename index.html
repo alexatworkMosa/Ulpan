@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Улъпан Александр</title>
+<script>
+/* ВСТАВЬТЕ СЮДА ССЫЛКУ ВЕБ-ПРИЛОЖЕНИЯ GOOGLE APPS SCRIPT (заканчивается на /exec) */
+const API_URL='PASTE_YOUR_EXEC_LINK_HERE';
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;800&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#172033;--mute:#58627a;--line:#dde1ee;--brand:#2447a8;--ok:#137a4b;--okbg:#e2f5eb;--bad:#b32d3a;--badbg:#fdeaec;--lv:#4b46b8;--tint:12%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111521;--card:#1a2031;--ink:#eef1fa;--mute:#a3aec6;--line:#2f3750;--brand:#8fabff;--ok:#5fd39b;--okbg:#143426;--bad:#ff8c96;--badbg:#3a1b22;--tint:28%}}
+:root[data-theme=dark]{--bg:#111521;--card:#1a2031;--ink:#eef1fa;--mute:#a3aec6;--line:#2f3750;--brand:#8fabff;--ok:#5fd39b;--okbg:#143426;--bad:#ff8c96;--badbg:#3a1b22;--tint:28%}
+.la{--lv:#0f7c80}.lb{--lv:#b4650a}.lc{--lv:#7a3f98}.ld{--lv:#2563c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif}
+#body{scroll-margin-top:72px}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px 28px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:8px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+header #profs{margin-inline-start:auto}
+#bk{font-size:24px;line-height:1;width:46px;padding:0;flex:none}
+.logo{font:700 23px/1.4 Rubik,Arial,sans-serif;background:none;border:0;color:var(--ink);padding:0;white-space:nowrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 16px;min-height:46px;touch-action:manipulation}
+button:hover:not(:disabled){border-color:var(--lv)}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+[hidden]{display:none!important}
+.primary{background:var(--lv);border-color:var(--lv);color:#fff;font-weight:500}
+.wide{width:100%;font-size:18px;min-height:54px}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px}
+.seg{display:flex;gap:4px}.seg b{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:15px}.seg button{padding:4px 12px}.seg .on{background:var(--ink);color:var(--bg)}
+h1{font-size:25px;margin:10px 0 6px;line-height:1.3}h2{font-size:20px;margin:4px 0 8px;line-height:1.35}h3{font-size:16px;margin:20px 0 8px;color:var(--mute);font-weight:500}
+.mute{color:var(--mute)}.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center}
+.stats b{display:block;font-size:22px}.stats span{font-size:13px;color:var(--mute);display:block;line-height:1.3}
+.hero{border:2px solid var(--lv);background:color-mix(in srgb,var(--lv) var(--tint),var(--card))}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.level{display:flex;gap:14px;align-items:center;text-align:start;padding:12px;border-inline-start:6px solid var(--lv)}
+.level .grow{display:flex;flex-direction:column;gap:3px}
+.letter{width:60px;height:60px;border-radius:16px;flex:none;display:grid;place-items:center;font:800 40px/1 'Frank Ruhl Libre',serif;color:color-mix(in srgb,var(--lv) 70%,var(--ink));background:color-mix(in srgb,var(--lv) var(--tint),var(--card))}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--lv);transition:width .3s}
+.units{display:grid;gap:10px;margin:14px 0}
+.unit{display:flex;align-items:center;gap:14px;text-align:start;padding:14px}
+.num{width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--lv) var(--tint),var(--card));color:color-mix(in srgb,var(--lv) 70%,var(--ink));display:grid;place-items:center;font-weight:700;flex:none}
+.done .num{background:var(--ok);color:var(--card)}
+.dots{display:flex;gap:5px;margin-top:5px}.dots i{width:18px;height:5px;border-radius:5px;background:var(--line)}.dots i.f{background:var(--lv)}
+.grow{flex:1;min-width:0}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 14px}
+.steps button{display:flex;flex-direction:column;align-items:center;padding:6px 1px;font-size:12px;line-height:1.25;position:relative;overflow:hidden}
+.steps button span{font-size:20px}
+.steps button.ok::after{content:'✓';position:absolute;top:1px;inset-inline-end:4px;color:var(--ok);font-weight:700;font-size:13px}
+.steps button.on{background:var(--lv);color:#fff;border-color:var(--lv)}.steps button.on::after{color:#fff}
+button.he{text-align:center}.he{text-align:right;font-family:Rubik,Arial,sans-serif;direction:rtl;unicode-bidi:isolate}
+.big{font:500 34px/1.5 'Frank Ruhl Libre',serif}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;direction:ltr}
+td{border:1px solid var(--line);padding:6px 8px;text-align:center}tr:first-child td{background:color-mix(in srgb,var(--lv) var(--tint),var(--card));font-weight:700}
+.ex{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.say{padding:2px 10px;flex:none}
+.novoice .say{display:none}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;direction:rtl}
+.letters button{display:flex;flex-direction:column;align-items:center;padding:6px}
+.letters .he{text-align:center}.letters b{font:800 34px/1.2 'Frank Ruhl Libre',serif;color:var(--lv)}
+.flash{width:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px dashed var(--lv);border-radius:18px;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.center{justify-content:center}
+.row .primary{flex:1;min-width:150px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
+.opts button{font-size:20px;padding:12px;min-height:56px}
+button.right,button.right:disabled{background:var(--okbg);border-color:var(--ok);color:var(--ok);opacity:1}
+button.wrong,button.wrong:disabled{background:var(--badbg);border-color:var(--bad);color:var(--bad);opacity:1}
+button.sel,button.sel:disabled{border:2px solid var(--lv);opacity:1}
+.fb{border-radius:12px;padding:10px 14px;margin-top:14px}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.slot{min-height:66px;border-bottom:2px solid var(--lv);display:flex;gap:8px;flex-wrap:wrap;padding:8px 0;direction:rtl}
+.bank{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;direction:rtl;min-height:50px}
+.bank button,.slot button{font-size:20px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pairs>div{display:flex;flex-direction:column;gap:8px}.pairs button{flex:1;min-height:58px;padding:8px;overflow-wrap:anywhere}
+input{font:500 26px Rubik,sans-serif;direction:rtl;width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.kb{direction:ltr;margin-top:12px}.kb div{display:flex;justify-content:center;gap:3px;margin-bottom:5px}.kb button{padding:0;flex:1;min-width:0;max-width:52px;font-size:20px;border-radius:8px}.kb .w{max-width:150px}
+.av{width:100%;height:100%;display:block}.avbg{fill:color-mix(in srgb,var(--lv) var(--tint),var(--card))}.avtop{fill:var(--lv)}
+.av .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.av .mf,.av .mo{display:none}.av.oops .ms{display:none}.av.oops .mf{display:inline}
+.av.talking .ms,.av.talking .mf{display:none}.av.talking .mo{display:inline;transform-box:fill-box;transform-origin:center;animation:talk .22s infinite alternate}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.av .brl,.av .brr{transform-box:fill-box;transform-origin:center;transition:transform .2s}.av.oops .brl{transform:rotate(-10deg) translateY(-1px)}.av.oops .brr{transform:rotate(10deg) translateY(-1px)}
+.av.happy{animation:hop .5s}@keyframes hop{40%{transform:translateY(-5px)}}
+.talkcard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:2px solid var(--lv);padding:10px 14px}.talkcard .av{width:64px;height:64px;flex:none}.talkcard .grow{display:flex;flex-direction:column;gap:2px}
+.teacher{display:flex;gap:12px;align-items:flex-end;margin:6px 0 14px}.teacher>.av{width:96px;height:96px;flex:none}
+.teacher.stick{position:sticky;top:64px;z-index:3;background:var(--bg);padding:6px 0}
+.bubble{position:relative;flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px}
+.bubble p{margin:4px 0 0}.bubble .say{float:right;min-height:34px;margin:-4px -6px 0 6px}
+.big2{font:500 24px/1.5 Rubik,Arial,sans-serif;margin-top:4px}
+.praise{display:inline-block;margin-inline-start:8px;background:var(--okbg);color:var(--ok);border-radius:99px;padding:0 10px;font-size:13px}
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.msg{display:flex;flex-direction:column;max-width:85%;border-radius:16px;padding:6px 12px;border:1px solid var(--line);background:var(--card)}
+.msg.t{align-self:flex-start;border-end-start-radius:4px}.msg.s{align-self:flex-end;background:color-mix(in srgb,var(--lv) var(--tint),var(--card));border-end-end-radius:4px}
+.msg .he{font-size:18px}
+select{font:inherit;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;max-width:100%;flex:1;min-width:0}
+.login label{display:block;margin:10px 0 4px;font-weight:500}.login input{direction:ltr;font:400 18px Rubik,Arial,sans-serif}.login .wide{margin-top:16px}
+#mic{margin-bottom:10px}
+.replies{display:grid;gap:10px}.replies button{display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:start;padding:10px 14px}.replies .he{font-size:20px}
+@media (prefers-reduced-motion:reduce){.av *,.av{animation:none!important}}
+@media (max-width:480px){.opts{grid-template-columns:1fr}.big{font-size:28px}.card{padding:14px}.logo{font-size:20px}}
+@media (max-width:360px){.logo{font-size:16px}header{gap:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <button id="bk" aria-label="Назад" hidden>‹</button>
+  <button class="logo" id="home">Улъпан Александр</button>
+  <div class="seg" id="profs" role="group" aria-label="Профиль"></div>
+</header>
+<main id="app"></main>
+<p class="mute small" id="foot"></p>
+</div>
+<script>
+"use strict";
+/* ---------- UI strings: [he, ru, en] ---------- */
+const S={
+hello:['','Привет, Даша! 👋'],streak:['','Дни подряд'],doneUnits:['','Пройдено уроков'],words:['','Выучено слов'],
+cont:['','Продолжить'],start:['','Начать учиться'],how:['','Урок: объяснение, карточки, тест и три упражнения. Урок засчитан, когда тест сдан на 70.'],
+allDone:['','Все уроки пройдены! Повторите любой уровень.'],beginners:['','Начальные уровни'],advanced:['','Продвинутые уровни'],
+nextStep:['','Дальше'],nextUnit:['','Следующий урок'],toLevel:['','К списку уроков'],toHome:['','На главную'],stepDone:['','Отлично! Шаг пройден 🎉'],
+mistakes:['','Разберите ошибки'],hint:['','Подсказка'],stage:['','Этап'],of:['','из'],
+placement:['מבחן מיקום - לא יודעים מאיפה להתחיל?','Тест на определение уровня','Placement test - not sure where to start?'],
+units:['יחידות','уроков','units'],back:['חזרה','Назад','Back'],
+lesson:['שיעור','Урок','Lesson'],cards:['כרטיסיות','Карточки','Flashcards'],quiz:['חידון','Тест','Quiz'],order:['בניית משפטים','Порядок слов','Sentence builder'],match:['התאמה','Пары','Matching'],type:['כתיבה','Письмо','Writing'],
+vocab:['אוצר מילים','Словарь','Vocabulary'],examples:['דוגמאות','Примеры','Examples'],
+exam:['מבחן מסכם לרמה','Итоговый экзамен уровня','Level exam'],examSub:['10 שאלות. ציון עובר: 70','10 вопросов. Проходной балл: 70','10 questions. Pass mark: 70'],
+best:['הציון הטוב ביותר','Лучший результат','Best score'],passed:['עברת!','Сдано!','Passed!'],failed:['כדאי לחזור על החומר ולנסות שוב','Повторите материал и попробуйте снова','Review the material and try again'],
+next:['הבא','Дальше','Next'],finish:['סיום','Завершить','Finish'],again:['שוב','Ещё раз','Again'],
+correct:['נכון!','Верно!','Correct!'],wrong:['לא נכון. התשובה:','Неверно. Правильный ответ:','Not quite. Answer:'],
+flip:['לחצו כדי להפוך','Нажмите, чтобы перевернуть','Tap to flip'],know:['ידעתי','Знаю','I knew it'],dont:['עוד לא','Ещё нет','Not yet'],known:['מילים ידועות','Выучено слов','Words known'],
+check:['בדיקה','Проверить','Check'],clear:['ניקוי','Очистить','Clear'],build:['סדרו את המילים למשפט','Составьте предложение','Put the words in order'],
+matchT:['התאימו כל מילה לתרגום','Соедините слово с переводом','Match each word with its translation'],typeT:['כתבו בעברית','Напишите на иврите','Write it in Hebrew'],
+space:['רווח','пробел','space'],score:['ציון','Результат','Score'],
+rec:['הרמה המומלצת להתחלה:','Рекомендуемый уровень:','Recommended starting level:'],go:['מעבר לרמה','Перейти к уровню','Go to level'],
+top:['שלטת היטב בשאלות. אפשר להתחיל מאולפן ד ולגשת ישר למבחן המסכם.','Отличный результат! Начните с уровня «Авторитет» и сразу попробуйте экзамен.','Strong result. Start at Gimel and try the level exam.'],
+reset:['איפוס התקדמות','Сбросить прогресс','Reset progress'],sure:['בטוחים? לחצו שוב','Точно? Нажмите ещё раз','Sure? Click again'],
+cloud:['','Прогресс сохраняется в аккаунте и доступен на любом устройстве.'],
+local:['','Прогресс сохраняется только на этом устройстве.'],
+review:['לחזרה לשיעור','Вернуться к уроку','Back to the lesson']
+};
+
+/* ---------- Content ----------
+ w: [word, ru, en, nikud?]   q: [question, [correct, ...wrong], ru, en]   o: [sentence, ru, en, alternative?] */
+const LEVELS=[
+{id:'a',letter:'א',name:['אולפן א','Ульпан алеф','Ulpan Alef'],desc:['מתחילים: אותיות, היכרות, הווה ועבר','Начальный: буквы, знакомство, настоящее и прошедшее','Beginner: letters, introductions, present and past'],units:[
+{id:'a1',t:['אותיות וברכות','Буквы и приветствия','Letters and greetings'],abc:true,
+x:['בעברית 22 אותיות, וכותבים מימין לשמאל. לחמש אותיות יש צורה סופית בסוף מילה: ך ם ן ף ץ.','В иврите 22 буквы, пишут справа налево. У пяти букв есть конечная форма в конце слова: ך ם ן ף ץ.','Hebrew has 22 letters, written right to left. Five letters have a final form at the end of a word: ך ם ן ף ץ.'],
+e:[['שלום, מה נשמע?','Привет, как дела?','Hi, how are you?'],['בסדר, תודה.','Хорошо, спасибо.','Fine, thanks.']],
+w:[['שלום','привет, мир','hello, peace','שָׁלוֹם'],['תודה','спасибо','thank you','תּוֹדָה'],['בבקשה','пожалуйста','please','בְּבַקָּשָׁה'],['כן','да','yes','כֵּן'],['לא','нет','no','לֹא'],['בוקר טוב','доброе утро','good morning','בֹּקֶר טוֹב'],['ערב טוב','добрый вечер','good evening','עֶרֶב טוֹב'],['להתראות','до свидания','goodbye','לְהִתְרָאוֹת'],['סליחה','извините','excuse me','סְלִיחָה']],
+q:[['Какая буква стоит в конце слова?\nשָׁלוֹ___',['ם','מ','ן','ס'],'שלום - привет','שלום - hello'],['Выберите конечную форму этой буквы:\nכ',['ך','ן','ף','ץ'],'Конечная форма буквы каф','The final form of Kaf'],['Что говорят утром?\n',['בוקר טוב','לילה טוב','ערב טוב','להתראות'],'Что говорят утром?','What do you say in the morning?'],['Вам сделали подарок. Что вы скажете?\n',['תודה','סליחה','לא','להתראות'],'Вам сделали подарок.','You received a gift.'],['Какая буква первая в алфавите?\n',['א','ב','ת','ה'],'Первая буква алфавита','First letter of the alphabet'],['Что говорят при прощании?\n',['להתראות','בבקשה','בוקר טוב','כן'],'При прощании говорят','When parting you say']],
+o:[['תודה רבה לך','Большое тебе спасибо','Thank you very much'],['בוקר טוב לכולם','Всем доброе утро','Good morning everyone'],['מה שלומך היום','Как ты сегодня?','How are you today?']]},
+{id:'a2',t:['כינויי גוף והיכרות','Местоимения и знакомство','Pronouns and introductions'],
+x:['בהווה אין פועל "להיות": אומרים "אני תלמיד", "היא רופאה".','В настоящем времени нет глагола «быть»: «я ученик», «она врач» - без связки.','There is no verb "to be" in the present: "I student", "she doctor".'],
+tb:[['','ед. число','мн. число'],['1 лицо','אני','אנחנו'],['2 л. м.р.','אתה','אתם'],['2 л. ж.р.','את','אתן'],['3 л. м.р.','הוא','הם'],['3 л. ж.р.','היא','הן']],
+e:[['קוראים לי דנה.','Меня зовут Дана.','My name is Dana.'],['אני עולה חדש.','Я новый репатриант.','I am a new immigrant.']],
+w:[['תלמיד','ученик','student','תַּלְמִיד'],['מורה','учитель','teacher','מוֹרֶה'],['רופא','врач','doctor','רוֹפֵא'],['משפחה','семья','family','מִשְׁפָּחָה'],['אבא','папа','dad','אַבָּא'],['אמא','мама','mom','אִמָּא'],['ילד','мальчик, ребёнок','boy, child','יֶלֶד'],['ילדה','девочка','girl','יַלְדָּה'],['שם','имя','name','שֵׁם'],['עיר','город','city','עִיר']],
+q:[['___ מורה. (דנה)',['היא','הוא','אתה','הם'],'Она учительница.','She is a teacher.'],['דוד ואני: ___ תלמידים.',['אנחנו','אתם','הן','אני'],'Мы ученики.','We are students.'],['שרה ורחל: ___ מהעיר חיפה.',['הן','הם','היא','אתן'],'Они (ж.) из Хайфы.','They (f.) are from Haifa.'],['משה, ___ רופא?',['אתה','את','אתם','היא'],'Моше, ты врач?','Moshe, are you a doctor?'],['מיכל, ___ חדשה באולפן?',['את','אתה','אתן','הוא'],'Михаль, ты новенькая?','Michal, are you new here?'],['יוסי ואבי: ___ אחים.',['הם','הן','הוא','אנחנו'],'Они братья.','They are brothers.']],
+o:[['אני תלמיד חדש באולפן','Я новый ученик в ульпане','I am a new student at the ulpan'],['השם שלי הוא דוד','Меня зовут Давид','My name is David'],['היא מורה טובה מאוד','Она очень хорошая учительница','She is a very good teacher']]},
+{id:'a3',t:['זמן הווה','Настоящее время','Present tense'],
+x:['בהווה לפועל ארבע צורות לפי מין ומספר: זכר, נקבה, רבים, רבות.','В настоящем времени у глагола четыре формы по роду и числу.','In the present a verb has four forms, by gender and number.'],
+tb:[['корень','м.р.','ж.р.','мн. м.р.','мн. ж.р.'],['ל.מ.ד','לומד','לומדת','לומדים','לומדות'],['כ.ת.ב','כותב','כותבת','כותבים','כותבות'],['ג.ו.ר','גר','גרה','גרים','גרות'],['ש.ת.ה','שותה','שותה','שותים','שותות']],
+e:[['אני גר בירושלים.','Я живу в Иерусалиме.','I live in Jerusalem.'],['היא שותה קפה בבוקר.','Она пьёт кофе утром.','She drinks coffee in the morning.']],
+w:[['לומד','учится','studies','לוֹמֵד'],['עובד','работает','works','עוֹבֵד'],['גר','живёт (проживает)','lives','גָּר'],['כותב','пишет','writes','כּוֹתֵב'],['קורא','читает','reads','קוֹרֵא'],['אוכל','ест','eats','אוֹכֵל'],['שותה','пьёт','drinks','שׁוֹתֶה'],['הולך','идёт','walks, goes','הוֹלֵךְ'],['אוהב','любит','loves','אוֹהֵב']],
+q:[['דנה ___ עברית.',['לומדת','לומד','לומדים','לומדות'],'Дана учит иврит.','Dana studies Hebrew.'],['אנחנו ___ בתל אביב.',['גרים','גר','גרה','לגור'],'Мы живём в Тель-Авиве.','We live in Tel Aviv.'],['הוא ___ ספר.',['קורא','קוראת','קוראים','קוראות'],'Он читает книгу.','He is reading a book.'],['הבנות ___ מים.',['שותות','שותים','שותה','לשתות'],'Девочки пьют воду.','The girls drink water.'],['אבא ___ בבנק.',['עובד','עובדת','עובדים','עובדות'],'Папа работает в банке.','Dad works at a bank.'],['אתם ___ פיצה?',['אוהבים','אוהב','אוהבת','אוהבות'],'Вы любите пиццу?','Do you like pizza?']],
+o:[['אנחנו לומדים עברית באולפן','Мы учим иврит в ульпане','We study Hebrew at the ulpan'],['הוא גר בעיר גדולה','Он живёт в большом городе','He lives in a big city'],['את כותבת מכתב ארוך','Ты пишешь длинное письмо','You are writing a long letter']]},
+{id:'a4',t:['שאלות, מקום ושייכות','Вопросы, место и принадлежность','Questions, place and possession'],
+x:['אותיות השימוש נכתבות צמוד למילה: ב (в), ל (к, в сторону), מ (из). לשייכות משתמשים ב"של".','Предлоги ב (в), ל (в, к), מ (из) пишутся слитно со словом. Принадлежность выражается словом «של».','The prefixes ב (in), ל (to), מ (from) attach to the word. Possession uses "של".'],
+tb:[['אני','אתה','את','הוא','היא','אנחנו'],['שלי','שלך','שלך','שלו','שלה','שלנו']],
+e:[['איפה אתה גר? אני גר בחיפה.','Где ты живёшь? Я живу в Хайфе.','Where do you live? I live in Haifa.'],['זה הבית שלנו.','Это наш дом.','This is our house.']],
+w:[['בית','дом','house','בַּיִת'],['חדר','комната','room','חֶדֶר'],['שולחן','стол','table','שֻׁלְחָן'],['כיסא','стул','chair','כִּסֵּא'],['רחוב','улица','street','רְחוֹב'],['איפה','где','where','אֵיפֹה'],['מתי','когда','when','מָתַי'],['כמה','сколько','how much, how many','כַּמָּה'],['למה','почему','why','לָמָּה'],['מי','кто','who','מִי']],
+q:[['___ אתה גר? - בחיפה.',['איפה','מתי','מי','כמה'],'Где ты живёшь?','Where do you live?'],['___ זה? - זה המורה שלנו.',['מי','איפה','כמה','מתי'],'Кто это?','Who is this?'],['___ השיעור? - בשעה שמונה.',['מתי','מי','איפה','למה'],'Когда урок?','When is the lesson?'],['זה הספר של דנה. זה הספר ___.',['שלה','שלו','שלי','שלנו'],'Это её книга.','It is her book.'],['אני הולך ___בית הספר.',['ל','של','ש','ו'],'Я иду в школу.','I am going to school.'],['___ ילדים יש לך? - שניים.',['כמה','איפה','למה','מי'],'Сколько у тебя детей?','How many children do you have?']],
+o:[['איפה הספר שלי','Где моя книга?','Where is my book?'],['הכיסא נמצא ליד השולחן','Стул стоит возле стола','The chair is next to the table'],['זה החדר של הילדים','Это детская комната','This is the children\'s room']]},
+{id:'a5',t:['שם פועל וקניות','Инфинитив и покупки','Infinitive and shopping'],
+x:['אחרי רוצה, צריך, יכול ואפשר בא שם פועל, שמתחיל בדרך כלל באות ל.','После רוצה (хочет), צריך (должен), יכול (может), אפשר (можно) идёт инфинитив, обычно с ל.','After רוצה (want), צריך (need), יכול (can), אפשר (possible) comes the infinitive, usually starting with ל.'],
+tb:[['настоящее','инфинитив'],['קונה','לקנות'],['לומד','ללמוד'],['משלם','לשלם'],['הולך','ללכת'],['אוכל','לאכול']],
+e:[['אני צריך לקנות חלב.','Мне нужно купить молоко.','I need to buy milk.'],['כמה זה עולה?','Сколько это стоит?','How much is it?']],
+w:[['לקנות','купить','to buy','לִקְנוֹת'],['לשלם','платить','to pay','לְשַׁלֵּם'],['חנות','магазин','shop','חֲנוּת'],['כסף','деньги','money','כֶּסֶף'],['לחם','хлеб','bread','לֶחֶם'],['חלב','молоко','milk','חָלָב'],['מים','вода','water','מַיִם'],['יקר','дорогой','expensive','יָקָר'],['זול','дешёвый','cheap','זוֹל']],
+q:[['אני רוצה ___ לחם.',['לקנות','קונה','קניתי','קונים'],'Я хочу купить хлеб.','I want to buy bread.'],['היא צריכה ___ לעבודה.',['ללכת','הולכת','הלכה','הולך'],'Ей нужно идти на работу.','She needs to go to work.'],['אפשר ___ בכרטיס אשראי?',['לשלם','משלם','שילמתי','משלמים'],'Можно оплатить картой?','Can I pay by card?'],['אנחנו יכולים ___ כאן?',['לאכול','אוכלים','אכלנו','אוכל'],'Мы можем здесь поесть?','Can we eat here?'],['זה עולה אלף שקלים. זה ___!',['יקר','זול','קטן','טעים'],'Это дорого!','That is expensive!'],['הם רוצים ___ עברית.',['ללמוד','לומדים','למדו','לומד'],'Они хотят учить иврит.','They want to learn Hebrew.']],
+o:[['אני רוצה לקנות לחם','Я хочу купить хлеб','I want to buy bread'],['כמה עולה החלב הזה','Сколько стоит это молоко?','How much is this milk?'],['אפשר לשלם בכרטיס אשראי','Можно платить кредитной картой','You can pay by credit card']]},
+{id:'a6',t:['זמן עבר','Прошедшее время','Past tense'],
+x:['בעבר מוסיפים סיומות לשורש. בגוף ראשון ושני לא חייבים לכתוב את הכינוי.','В прошедшем времени к корню добавляются окончания. В 1 и 2 лице местоимение можно опустить.','The past adds endings to the root. In 1st and 2nd person the pronoun is optional.'],
+tb:[['лицо','ל.מ.ד'],['אני','למדתי'],['אתה / את','למדת / למדת'],['הוא','למד'],['היא','למדה'],['אנחנו','למדנו'],['אתם / אתן','למדתם / למדתן'],['הם / הן','למדו']],
+e:[['אתמול עבדתי עד מאוחר.','Вчера я работал допоздна.','Yesterday I worked late.'],['לפני שנה עלינו לארץ.','Год назад мы репатриировались.','A year ago we immigrated to Israel.']],
+w:[['אתמול','вчера','yesterday','אֶתְמוֹל'],['היום','сегодня','today','הַיּוֹם'],['מחר','завтра','tomorrow','מָחָר'],['שבוע','неделя','week','שָׁבוּעַ'],['חודש','месяц','month','חֹדֶשׁ'],['שנה','год','year','שָׁנָה'],['שעה','час','hour','שָׁעָה'],['לפני','до, перед, назад','before, ago','לִפְנֵי'],['אחרי','после','after','אַחֲרֵי']],
+q:[['אתמול אני ___ בספרייה.',['למדתי','לומד','למדנו','למדו'],'Вчера я занимался в библиотеке.','Yesterday I studied at the library.'],['דנה ___ מכתב לחברה.',['כתבה','כתב','כתבו','כתבתי'],'Дана написала письмо подруге.','Dana wrote a letter to a friend.'],['אנחנו ___ בחיפה לפני שנה.',['גרנו','גרו','גרתי','גרים'],'Год назад мы жили в Хайфе.','We lived in Haifa a year ago.'],['הילדים ___ את כל העוגה.',['אכלו','אכל','אכלה','אכלנו'],'Дети съели весь торт.','The children ate the whole cake.'],['משה, איפה ___ אתמול? (ע.ב.ד)',['עבדת','עבדתי','עבדה','עבדו'],'Моше, где ты вчера работал?','Moshe, where did you work yesterday?'],['הוא ___ הביתה בשעה שבע.',['חזר','חזרה','חזרו','חזרתי'],'Он вернулся домой в семь.','He came home at seven.']],
+o:[['אתמול הלכתי לסופר','Вчера я ходил в супермаркет','Yesterday I went to the supermarket','הלכתי לסופר אתמול'],['הם למדו עברית שנה שלמה','Они учили иврит целый год','They studied Hebrew for a whole year'],['מה אכלת בארוחת הבוקר','Что ты ел на завтрак?','What did you eat for breakfast?']]}
+]},
+{id:'b',letter:'ב',name:['אולפן ב','Ульпан бет','Ulpan Bet'],desc:['המשך: בניינים, עתיד, סביל ומשפטים מורכבים','Средний: биньяны, будущее, пассив, сложные предложения','Intermediate: verb patterns, future, passive, complex sentences'],units:[
+{id:'b1',t:['פיעל והתפעל','Пиэль и hитпаэль','Pi\'el and Hitpa\'el'],
+x:['פיעל הוא בניין פעיל (דיבר, מדבר, לדבר). התפעל מתאר לעיתים קרובות פעולה שחוזרת אל העושה או פעולה הדדית (התלבש, התכתב).','Пиэль - активный биньян (דיבר, מדבר, לדבר). Hитпаэль часто выражает возвратное или взаимное действие (התלבש, התכתב).','Pi\'el is an active pattern (דיבר, מדבר, לדבר). Hitpa\'el often expresses reflexive or reciprocal action (התלבש, התכתב).'],
+tb:[['','пиэль','hитпаэль'],['инфинитив','לדבר','להתלבש'],['настоящее','מדבר','מתלבש'],['прош. (אני)','דיברתי','התלבשתי'],['прош. (הם)','דיברו','התלבשו']],
+e:[['קיבלתי את ההודעה שלך.','Я получил твоё сообщение.','I got your message.'],['הוא מתקשר להורים כל יום.','Он звонит родителям каждый день.','He calls his parents every day.']],
+w:[['לדבר','говорить','to speak'],['לספר','рассказывать','to tell'],['לקבל','получать','to receive'],['לבקש','просить','to ask for'],['לחפש','искать','to look for'],['להתקשר','звонить','to phone'],['להתלבש','одеваться','to get dressed'],['להתרגש','волноваться','to be excited'],['להסתכל','смотреть','to look at']],
+q:[['אתמול ___ עם המנהל בטלפון. (אני)',['דיברתי','מדבר','אדבר','לדבר'],'Вчера я говорил с начальником по телефону.','Yesterday I spoke with the manager on the phone.'],['היא ___ לאמא שלה כל ערב.',['מתקשרת','התקשרתי','מתקשרים','להתקשר'],'Она звонит маме каждый вечер.','She calls her mom every evening.'],['אנחנו רוצים ___ דירה חדשה.',['לחפש','מחפשים','חיפשנו','נחפש'],'Мы хотим искать новую квартиру.','We want to look for a new apartment.'],['הילדים ___ מהר ויצאו לבית הספר.',['התלבשו','התלבשה','מתלבש','להתלבש'],'Дети быстро оделись и пошли в школу.','The kids dressed quickly and left for school.'],['הוא ___ מכתב מהבנק אתמול.',['קיבל','קיבלה','מקבלים','יקבל'],'Вчера он получил письмо из банка.','He got a letter from the bank yesterday.'],['את ___ בטלוויזיה עכשיו?',['מסתכלת','מסתכל','הסתכלו','להסתכל'],'Ты сейчас смотришь телевизор?','Are you watching TV now?']],
+o:[['דיברתי עם המנהל אתמול','Вчера я говорил с начальником','I spoke with the manager yesterday','אתמול דיברתי עם המנהל'],['היא מתקשרת לאמא כל ערב','Она звонит маме каждый вечер','She calls mom every evening','כל ערב היא מתקשרת לאמא'],['הילדים התלבשו מהר מאוד','Дети оделись очень быстро','The kids got dressed very quickly']]},
+{id:'b2',t:['בניין הפעיל','Биньян hифиль','Hif\'il'],
+x:['הפעיל מתאר לעיתים קרובות פעולה שגורמת לדבר: לבש - הלביש. בהווה הקידומת היא מ, ובעבר ה.','Hифиль часто означает «заставить сделать»: לבש (надел) - הלביש (одел кого-то). Префикс: מ в настоящем, ה в прошедшем.','Hif\'il is often causative: לבש (wore) - הלביש (dressed someone). Prefix מ in present, ה in past.'],
+tb:[['','להזמין','להתחיל'],['настоящее','מזמין / מזמינה','מתחיל / מתחילה'],['прош. (אני)','הזמנתי','התחלתי'],['прош. (הוא / היא)','הזמין / הזמינה','התחיל / התחילה']],
+e:[['הקורס מתחיל בשבוע הבא.','Курс начинается на следующей неделе.','The course starts next week.'],['תוכל להסביר לי?','Можешь мне объяснить?','Can you explain to me?']],
+w:[['להתחיל','начинать','to begin'],['להמשיך','продолжать','to continue'],['להרגיש','чувствовать','to feel'],['להזמין','приглашать, заказывать','to invite, to order'],['להסביר','объяснять','to explain'],['להבין','понимать','to understand'],['להכין','готовить','to prepare'],['להדליק','зажигать, включать','to light, switch on'],['להחזיר','возвращать','to give back']],
+q:[['השיעור ___ בשעה שמונה, כל יום.',['מתחיל','מתחילה','התחלנו','להתחיל'],'Урок каждый день начинается в восемь.','The lesson starts at eight every day.'],['הרופאה ___ לי איך לקחת את התרופה.',['הסבירה','הסביר','מסבירים','להסביר'],'Врач объяснила мне, как принимать лекарство.','The doctor explained how to take the medicine.'],['סליחה, אני לא ___ את השאלה.',['מבין','הבינו','להבין','מבינים'],'Извините, я не понимаю вопрос.','Sorry, I don\'t understand the question.'],['אתמול אנחנו ___ את החברים לארוחת ערב.',['הזמנו','מזמינים','נזמין','הזמינו'],'Вчера мы пригласили друзей на ужин.','Yesterday we invited friends to dinner.'],['היא ___ ארוחת בוקר עכשיו.',['מכינה','מכין','הכינו','להכין'],'Она сейчас готовит завтрак.','She is making breakfast now.'],['אני רוצה ___ ללמוד באולפן ב׳.',['להמשיך','ממשיך','המשכתי','אמשיך'],'Я хочу продолжить учёбу в ульпане бет.','I want to continue studying in Ulpan Bet.']],
+o:[['המורה הסבירה את התרגיל','Учительница объяснила упражнение','The teacher explained the exercise'],['אני לא מבין את השאלה','Я не понимаю вопрос','I don\'t understand the question'],['הזמנו שולחן לשני אנשים','Мы заказали столик на двоих','We booked a table for two']]},
+{id:'b3',t:['זמן עתיד','Будущее время','Future tense'],
+x:['בעתיד הקידומות הן א, ת, י, נ. לחלק מהגופים יש גם סיומת (י, ו).','В будущем времени используются префиксы א, ת, י, נ, а у некоторых лиц ещё и окончания (י, ו).','The future uses prefixes א, ת, י, נ; some persons also take an ending (י, ו).'],
+tb:[['лицо','לכתוב','לדבר'],['אני','אכתוב','אדבר'],['אתה / היא','תכתוב','תדבר'],['את','תכתבי','תדברי'],['הוא','יכתוב','ידבר'],['אנחנו','נכתוב','נדבר'],['אתם','תכתבו','תדברו'],['הם','יכתבו','ידברו']],
+e:[['מחר אתקשר אליך.','Завтра я тебе позвоню.','I will call you tomorrow.'],['יהיה בסדר.','Всё будет хорошо.','It will be fine.']],
+w:[['בעוד שעה','через час','in an hour'],['בשבוע הבא','на следующей неделе','next week'],['בקרוב','скоро','soon'],['בעתיד','в будущем','in the future'],['תוכנית','план, программа','plan, program'],['להחליט','решать','to decide'],['לתכנן','планировать','to plan'],['לקוות','надеяться','to hope'],['לבקר','навещать, посещать','to visit']],
+q:[['מחר אני ___ מכתב לעירייה.',['אכתוב','כתבתי','יכתוב','לכתוב'],'Завтра я напишу письмо в мэрию.','Tomorrow I will write to the municipality.'],['בשבוע הבא הם ___ לדירה חדשה.',['יעברו','עברו','נעבור','תעברי'],'На следующей неделе они переедут.','Next week they will move to a new apartment.'],['דנה, מתי את ___ אלינו?',['תבואי','יבואו','באנו','נבוא'],'Дана, когда ты к нам придёшь?','Dana, when will you come over?'],['אנחנו ___ על זה אחרי הפגישה.',['נדבר','ידברו','אדבר','דיברו'],'Мы поговорим об этом после встречи.','We will talk about it after the meeting.'],['אם תרצה, הוא ___ לך כרטיס.',['יזמין','תזמיני','הזמנתי','נזמין'],'Если хочешь, он закажет тебе билет.','If you like, he will order you a ticket.'],['אני מקווה שהכול ___ בסדר.',['יהיה','תהיו','היינו','להיות'],'Надеюсь, всё будет хорошо.','I hope everything will be fine.']],
+o:[['מחר נדבר על התוכנית','Завтра обсудим план','Tomorrow we will discuss the plan','נדבר על התוכנית מחר'],['אני אשלח לך הודעה','Я пришлю тебе сообщение','I will send you a message','אני אשלח הודעה לך'],['מתי תבואו לבקר אותנו','Когда придёте нас навестить?','When will you come to visit us?']]},
+{id:'b4',t:['בניינים סבילים','Пассивные биньяны','Passive patterns'],
+x:['במשפט סביל לא העושה במרכז אלא הדבר שנעשה. הבניינים: נפעל, פועל, הופעל. את העושה מוסיפים עם "על ידי".','В пассиве важен не исполнитель, а объект действия. Биньяны: нифаль, пуаль, hуфаль. Исполнитель вводится через «על ידי».','The passive focuses on what is done, not the doer. Patterns: Nif\'al, Pu\'al, Huf\'al. The doer is added with "על ידי".'],
+tb:[['актив','пассив','биньян'],['שלחו','נשלח','нифаль'],['ביטלו','בוטל','пуаль'],['הזמינו','הוזמן','hуфаль']],
+e:[['הדלת נפתחה.','Дверь открылась.','The door opened.'],['הדוח הוגש על ידי הצוות.','Отчёт был подан командой.','The report was submitted by the team.']],
+w:[['נסגר','закрылся, был закрыт','closed, was closed'],['נפתח','открылся, был открыт','opened, was opened'],['נמצא','находится, найден','is located, found'],['נשלח','был отправлен','was sent'],['נבדק','был проверен','was checked'],['בוטל','был отменён','was cancelled'],['אושר','был утверждён','was approved'],['הוזמן','был приглашён, заказан','was invited, ordered'],['הוחלט','было решено','it was decided']],
+q:[['החנות ___ בשעה שבע בערב.',['נסגרת','נסגר','נסגרים','לסגור'],'Магазин закрывается в семь вечера.','The shop closes at 7 pm.'],['הטופס ___ אתמול בדואר.',['נשלח','נשלחה','שולח','ישלח'],'Форму вчера отправили по почте.','The form was mailed yesterday.'],['הטיסה ___ בגלל מזג האוויר.',['בוטלה','בוטל','ביטלה','לבטל'],'Рейс отменён из-за погоды.','The flight was cancelled due to the weather.'],['הבקשה שלך ___ על ידי המנהלת.',['אושרה','אושר','אישרה','לאשר'],'Твою заявку утвердила начальница.','Your request was approved by the manager.'],['בית הספר ___ ברחוב הראשי.',['נמצא','נמצאת','נמצאים','למצוא'],'Школа находится на главной улице.','The school is on the main street.'],['בישיבה ___ לדחות את הפרויקט.',['הוחלט','החליט','החלטה','להחליט'],'На заседании решили отложить проект.','At the meeting it was decided to postpone the project.']],
+o:[['הטיסה בוטלה בגלל מזג האוויר','Рейс отменён из-за погоды','The flight was cancelled due to the weather','בגלל מזג האוויר הטיסה בוטלה'],['הבקשה אושרה על ידי המנהלת','Заявка утверждена начальницей','The request was approved by the manager'],['החנות נסגרת בשעה שבע','Магазин закрывается в семь','The shop closes at seven']]},
+{id:'b5',t:['זמן, סיבה, תוצאה ותכלית','Время, причина, следствие, цель','Time, cause, result, purpose'],
+x:['סיבה: כי, מפני ש + משפט; בגלל + שם. תוצאה: לכן. תכלית: כדי + שם פועל, כדי ש + עתיד. זמן: כאשר / כש, לפני ש, אחרי ש.','Причина: כי, מפני ש + предложение; בגלל + существительное. Следствие: לכן. Цель: כדי + инфинитив, כדי ש + будущее. Время: כאשר / כש, לפני ש, אחרי ש.','Cause: כי, מפני ש + clause; בגלל + noun. Result: לכן. Purpose: כדי + infinitive, כדי ש + future. Time: כאשר / כש, לפני ש, אחרי ש.'],
+e:[['אחרי שסיימתי, הלכתי הביתה.','Закончив, я пошёл домой.','After I finished, I went home.'],['קמתי מוקדם כדי להספיק.','Я встал рано, чтобы успеть.','I got up early to make it.']],
+w:[['כאשר','когда (союз)','when (conjunction)'],['לפני ש','до того как','before'],['אחרי ש','после того как','after'],['עד ש','пока не','until'],['מאז ש','с тех пор как','since'],['מפני ש','потому что','because'],['בגלל','из-за','because of'],['לכן','поэтому','therefore'],['כדי','чтобы','in order to']],
+q:[['לא באתי לעבודה ___ הייתי חולה.',['כי','לכן','כדי','בגלל'],'Я не пришёл на работу, потому что болел.','I didn\'t come to work because I was sick.'],['איחרתי ___ הפקקים.',['בגלל','כי','מפני ש','כדי'],'Я опоздал из-за пробок.','I was late because of the traffic.'],['הוא לומד עברית ___ למצוא עבודה טובה.',['כדי','כדי ש','בגלל','לכן'],'Он учит иврит, чтобы найти хорошую работу.','He studies Hebrew to find a good job.'],['ירד גשם, ___ נשארנו בבית.',['לכן','כי','כדי','מאז'],'Шёл дождь, поэтому мы остались дома.','It rained, so we stayed home.'],['___ תגיע הביתה, תתקשר אליי.',['כאשר','בגלל','לכן','כדי'],'Когда придёшь домой, позвони мне.','When you get home, call me.'],['אני מדבר לאט כדי ש___ אותי.',['תבינו','הבנתם','להבין','מבינים'],'Я говорю медленно, чтобы вы меня поняли.','I speak slowly so you will understand me.']],
+o:[['לא באתי כי הייתי חולה','Я не пришёл, потому что болел','I didn\'t come because I was sick'],['הוא לומד כדי למצוא עבודה','Он учится, чтобы найти работу','He studies in order to find a job'],['ירד גשם ולכן נשארנו בבית','Шёл дождь, и поэтому мы остались дома','It rained and so we stayed home']]},
+{id:'b6',t:['משפטי תנאי','Условные предложения','Conditionals'],
+x:['תנאי קיים (אפשרי): אם + עתיד, עתיד. תנאי בטל (דמיוני): אילו / לו + עבר, הייתי + בינוני.','Реальное условие: אם + будущее, будущее. Нереальное: אילו / לו + прошедшее, הייתי + причастие настоящего времени.','Real condition: אם + future, future. Unreal: אילו / לו + past, הייתי + present participle.'],
+tb:[['тип','пример'],['реальное','אם אסיים מוקדם, אבוא.'],['нереальное','אילו סיימתי מוקדם, הייתי בא.']],
+e:[['אם תרצה, אעזור לך.','Если хочешь, я помогу.','If you want, I will help.'],['לו הייתי במקומך, הייתי מסכים.','На твоём месте я бы согласился.','In your place I would agree.']],
+w:[['אם','если','if'],['אילו','если бы','if (unreal)'],['אלמלא','если бы не','if not for'],['אחרת','иначе','otherwise'],['בתנאי ש','при условии, что','on condition that'],['הזדמנות','возможность, шанс','opportunity'],['אפשרות','вариант, возможность','possibility, option'],['סיכוי','шанс, вероятность','chance'],['להצליח','преуспеть','to succeed']],
+q:[['אם ___ לי זמן, אבוא.',['יהיה','הייתי','להיות','היו'],'Если у меня будет время, я приду.','If I have time, I will come.'],['אילו היה לי כסף, ___ בית.',['הייתי קונה','אקנה','קונה','לקנות'],'Будь у меня деньги, я бы купил дом.','If I had money, I would buy a house.'],['אם לא תמהר, ___ את האוטובוס.',['תפספס','מפספסים','לפספס','היית מפספס'],'Не поторопишься - опоздаешь на автобус.','If you don\'t hurry, you will miss the bus.'],['לו ___ על הפגישה, הייתי מגיע.',['הייתי יודע','אדע','יודע','לדעת'],'Если бы я знал о встрече, я бы пришёл.','Had I known about the meeting, I would have come.'],['___ היה לי רכב, הייתי נוסע לצפון.',['אילו','כי','כדי','לכן'],'Будь у меня машина, я бы поехал на север.','If I had a car, I would drive north.'],['אם תלמדי, ___ במבחן.',['תצליחי','תצליחו','להצליח','מצליחים'],'Если будешь учиться, сдашь экзамен.','If you study, you will do well.']],
+o:[['אם יהיה לי זמן אבוא','Если будет время, приду','If I have time I will come','אבוא אם יהיה לי זמן'],['אילו ידעתי הייתי בא','Знал бы - пришёл бы','Had I known I would have come','הייתי בא אילו ידעתי'],['אם תלמדי תצליחי במבחן','Будешь учиться - сдашь экзамен','If you study you will pass','תצליחי במבחן אם תלמדי']]}
+]},
+{id:'c',letter:'ג',name:['אולפן ג','Ульпан гимель','Ulpan Gimel'],desc:['מתקדמים: סמיכות, נטיות, מספרים ולשון גבוהה יותר','Продвинутый: смихут, склонения, числа, деловой язык, регистры и идиомы','Upper level: construct state, inflections, numbers, formal Hebrew'],units:[
+{id:'c1',t:['סמיכות','Смихут','Construct state'],
+x:['בסמיכות שני שמות יוצרים מושג אחד. ה הידיעה באה לפני השם השני (בית הספר). בנקבה ה הופכת ל-ת, ובזכר רבים ים הופך ל-י.','В смихуте два существительных образуют одно понятие. Артикль ה ставится перед вторым словом. В женском роде ה‎ → ‎ת, во мн. числе мужского ים‎ → ‎י.','Two nouns form one concept. The article goes on the second noun. Feminine ה becomes ת; masculine plural ים becomes י.'],
+tb:[['отдельно','смихут','с артиклем'],['ארוחה','ארוחת בוקר','ארוחת הבוקר'],['בתים','בתי ספר','בתי הספר'],['חדר','חדר המתנה','חדר ההמתנה']],
+e:[['מנהלת המחלקה בחופשה.','Начальница отдела в отпуске.','The department manager is on vacation.'],['בית הספר החדש גדול.','Новая школа большая.','The new school is big.']],
+w:[['בית ספר','школа','school'],['תחנת אוטובוס','автобусная остановка','bus stop'],['קופת חולים','больничная касса','health fund'],['ארוחת בוקר','завтрак','breakfast'],['תעודת זהות','удостоверение личности','ID card'],['שעות עבודה','рабочие часы','working hours'],['ראש עירייה','мэр','mayor'],['חדר המתנה','зал ожидания','waiting room'],['מזג אוויר','погода','weather']],
+q:[['איפה ___?',['תחנת האוטובוס','התחנת אוטובוס','תחנה האוטובוס','התחנה האוטובוס'],'Где автобусная остановка?','Where is the bus stop?'],['Выберите множественное число:\nבית ספר',['בתי ספר','בית ספרים','בתים ספר','ביתי ספר'],'Множественное число слова «школа»','The plural of "school"'],['___ הייתה טעימה.',['ארוחת הבוקר','הארוחת בוקר','ארוחה הבוקר','הארוחה בוקר'],'Завтрак был вкусный.','Breakfast was tasty.'],['לא אהבתי את ___ שם.',['מזג האוויר','המזג האוויר','המזג אוויר','מזגת האוויר'],'Мне не понравилась там погода.','I didn\'t like the weather there.'],['___ שלנו מקצועיים מאוד.',['מורי בית הספר','המורים בית הספר','מורים בית הספר','המורי בית ספר'],'Учителя нашей школы очень профессиональны.','Our school teachers are very professional.'],['___ נמצא בקומה השנייה.',['חדר הישיבות החדש','החדר הישיבות החדש','חדר החדש הישיבות','חדר הישיבות חדש'],'Новый зал заседаний на втором этаже.','The new meeting room is on the second floor.']],
+o:[['ארוחת הבוקר במלון טעימה מאוד','Завтрак в гостинице очень вкусный','The hotel breakfast is very tasty'],['שכחתי את תעודת הזהות בבית','Я забыл удостоверение дома','I forgot my ID card at home','שכחתי בבית את תעודת הזהות'],['תחנת האוטובוס נמצאת מול הבנק','Остановка напротив банка','The bus stop is opposite the bank']]},
+{id:'c2',t:['נטיית מילות יחס','Склонение предлогов','Inflected prepositions'],
+x:['לכל פועל מילת יחס קבועה, והיא נוטה לפי הגוף. כדאי ללמוד את הפועל יחד עם מילת היחס.','У глагола есть своё управление, и предлог склоняется по лицам. Учите глагол вместе с предлогом.','Each verb takes a fixed preposition, which inflects by person. Learn them together.'],
+tb:[['','אני','הוא','היא','אנחנו','הם'],['ל','לי','לו','לה','לנו','להם'],['את','אותי','אותו','אותה','אותנו','אותם'],['על','עליי','עליו','עליה','עלינו','עליהם'],['אל','אליי','אליו','אליה','אלינו','אליהם'],['מן','ממני','ממנו','ממנה','מאיתנו','מהם'],['עם','איתי','איתו','איתה','איתנו','איתם']],
+e:[['אל תדאג לי.','Не волнуйся за меня.','Don\'t worry about me.'],['אני סומך עליך.','Я на тебя полагаюсь.','I rely on you.']],
+w:[['לחכות ל','ждать (кого-то)','to wait for'],['לדאוג ל','беспокоиться о','to worry about'],['לכעוס על','сердиться на','to be angry at'],['לסמוך על','полагаться на','to rely on'],['להתגעגע אל','скучать по','to miss'],['לפחד מ','бояться','to be afraid of'],['ליהנות מ','получать удовольствие от','to enjoy'],['להשתתף ב','участвовать в','to take part in'],['להתחתן עם','жениться на, выйти за','to marry']],
+q:[['דני, אני מחכה ___ כבר שעה!',['לך','אותך','עליך','ממך'],'Дани, я жду тебя уже час!','Danny, I\'ve been waiting for you for an hour!'],['אנחנו כאן. אתם יכולים לסמוך ___.',['עלינו','אלינו','אותנו','לנו'],'Вы можете на нас положиться.','You can rely on us.'],['הבת שלנו בחו״ל. אנחנו מתגעגעים ___.',['אליה','אותה','לה','ממנה'],'Мы по ней скучаем.','We miss her.'],['הכלב גדול, והילד מפחד ___.',['ממנו','אותו','לו','עליו'],'Собака большая, и ребёнок её боится.','The dog is big and the child is afraid of it.'],['ראיתי ___ ברחוב אתמול. (הם)',['אותם','להם','אליהם','עליהם'],'Вчера я видел их на улице.','I saw them on the street yesterday.'],['ההופעה הייתה מצוינת, נהנינו מאוד ___.',['ממנה','אליה','לה','אותה'],'Концерт был отличный, мы получили удовольствие.','The show was great, we really enjoyed it.']],
+o:[['אני מחכה לך ליד הכניסה','Я жду тебя у входа','I am waiting for you by the entrance'],['אתם יכולים לסמוך עלינו','Вы можете на нас положиться','You can rely on us'],['אנחנו מתגעגעים אליה מאוד','Мы очень по ней скучаем','We miss her very much','אנחנו מאוד מתגעגעים אליה']]},
+{id:'c3',t:['שם המספר','Числительные','Numbers'],
+x:['עם שם בזכר: שלושה ילדים. עם שם בנקבה: שלוש ילדות. עם 2 לפני שם: שני / שתי. שימו לב: "שנה" היא נקבה, גם ברבים (שנים).','С мужским родом: שלושה ילדים; с женским: שלוש ילדות. «Два» перед существительным: שני / שתי. Слово שנה - женского рода, даже во мн. числе.','Masculine nouns: שלושה ילדים; feminine: שלוש ילדות. "Two" before a noun: שני / שתי. Note: שנה is feminine even in the plural.'],
+tb:[['число','м.р.','ж.р.'],['1','אחד','אחת'],['2','שניים','שתיים'],['3','שלושה','שלוש'],['4','ארבעה','ארבע'],['5','חמישה','חמש'],['6','שישה','שש'],['7','שבעה','שבע'],['10','עשרה','עשר'],['11','אחד עשר','אחת עשרה']],
+e:[['שני כרטיסים, בבקשה.','Два билета, пожалуйста.','Two tickets, please.'],['הפגישה ביום השלישי של החודש.','Встреча третьего числа.','The meeting is on the third of the month.']],
+w:[['עשרים','двадцать','twenty'],['חמישים','пятьдесят','fifty'],['מאה','сто','hundred'],['אלף','тысяча','thousand'],['ראשון','первый','first'],['שלישי','третий','third'],['חצי','половина','half'],['רבע','четверть','quarter'],['אחוז','процент','percent']],
+q:[['יש לי ___ ילדים.',['שלושה','שלוש','שלישי','שלושת'],'У меня трое детей.','I have three children.'],['בדירה יש ___ חדרים.',['ארבעה','ארבע','רביעי','ארבעת'],'В квартире четыре комнаты.','The apartment has four rooms.'],['קניתי ___ מחברות.',['חמש','חמישה','חמישית','חמשת'],'Я купил пять тетрадей.','I bought five notebooks.'],['___ הבנות לומדות באוניברסיטה.',['שתי','שני','שתיים','שניים'],'Обе дочери учатся в университете.','Both daughters study at university.'],['אנחנו גרים בקומה ה___.',['שלישית','שלישי','שלוש','שלושה'],'Мы живём на третьем этаже.','We live on the third floor.'],['הילד בן ___ שנים.',['שש','שישה','שישי','ששת'],'Мальчику шесть лет.','The boy is six years old.']],
+o:[['יש לנו שלושה ילדים','У нас трое детей','We have three children'],['שתי הבנות לומדות באוניברסיטה','Обе дочери учатся в университете','Both daughters study at university'],['אנחנו גרים בקומה השלישית','Мы живём на третьем этаже','We live on the third floor']]},
+{id:'c4',t:['ויתור והשוואה','Уступка и сравнение','Concession and comparison'],
+x:['ויתור: למרות + שם; למרות ש / אף על פי ש + משפט; עם זאת. השוואה: יותר מ, פחות מ, לעומת זאת, הכי + תואר או תואר + ביותר.','Уступка: למרות + существительное; למרות ש / אף על פי ש + предложение; עם זאת. Сравнение: יותר מ, פחות מ, לעומת זאת, הכי / ביותר.','Concession: למרות + noun; למרות ש / אף על פי ש + clause; עם זאת. Comparison: יותר מ, פחות מ, לעומת זאת, הכי / ביותר.'],
+e:[['למרות שהתאמץ, לא הצליח.','Хотя он старался, не получилось.','Although he tried, he didn\'t succeed.'],['זו העיר היפה ביותר בארץ.','Это самый красивый город в стране.','It is the most beautiful city in the country.']],
+w:[['למרות','несмотря на','despite'],['אף על פי ש','хотя','although'],['עם זאת','вместе с тем','nevertheless'],['לעומת זאת','в отличие от этого','on the other hand'],['בניגוד ל','в противоположность','contrary to'],['בדומה ל','подобно','similar to'],['יותר מ','больше чем','more than'],['ביותר','самый (после прилаг.)','the most'],['אולם','однако','however']],
+q:[['___ הגשם, יצאנו לטייל.',['למרות','אף על פי','עם זאת','כדי'],'Несмотря на дождь, мы пошли гулять.','Despite the rain, we went for a walk.'],['___ עייף, הוא המשיך לעבוד.',['אף על פי שהיה','למרות היה','לעומת היה','בגלל היה'],'Хотя он устал, он продолжал работать.','Although he was tired, he kept working.'],['תל אביב גדולה ___אילת.',['יותר מ','הכי','ביותר','כמו יותר'],'Тель-Авив больше Эйлата.','Tel Aviv is bigger than Eilat.'],['זה הספר המעניין ___ שקראתי.',['ביותר','הכי','יותר מ','מאשר'],'Это самая интересная книга, что я читал.','This is the most interesting book I have read.'],['אחי אוהב ספורט. אני, ___, מעדיף לקרוא.',['לעומת זאת','בגלל זה','כדי','אף על פי'],'Брат любит спорт, а я, напротив, читать.','My brother likes sport; I, on the other hand, prefer reading.'],['המשכורת טובה. ___, שעות העבודה ארוכות מאוד.',['עם זאת','לכן','כי','למרות ש'],'Зарплата хорошая. Вместе с тем часы очень длинные.','The pay is good. Nevertheless, the hours are very long.']],
+o:[['למרות הגשם יצאנו לטייל','Несмотря на дождь, мы пошли гулять','Despite the rain we went for a walk','יצאנו לטייל למרות הגשם'],['זה הספר המעניין ביותר שקראתי','Это самая интересная книга, что я читал','This is the most interesting book I have read'],['אילת קטנה יותר מתל אביב','Эйлат меньше Тель-Авива','Eilat is smaller than Tel Aviv','אילת יותר קטנה מתל אביב']]},
+{id:'c5',t:['משפט סתמי ושם פעולה','Безличные предложения и отглагольные имена','Impersonal sentences and action nouns'],
+x:['משפט סתמי: פועל ברבים בלי נושא (אומרים ש...), או אפשר / אסור / מותר / כדאי + שם פועל. שם פעולה הוא שם עצם שנגזר מפועל.','Безличное предложение: глагол во мн. числе без подлежащего (אומרים ש...) или אפשר / אסור / מותר / כדאי + инфинитив. Шем пеула - отглагольное существительное.','Impersonal: plural verb with no subject (אומרים ש...), or אפשר / אסור / מותר / כדאי + infinitive. An action noun is derived from a verb.'],
+tb:[['биньян','инфинитив','имя действия'],['пааль','לכתוב','כתיבה'],['пиэль','לדבר','דיבור'],['hифиль','להזמין','הזמנה'],['hитпаэль','להתקדם','התקדמות']],
+e:[['בונים כאן שכונה חדשה.','Здесь строят новый район.','They are building a new neighborhood here.'],['אין כניסה ללא תשלום.','Вход только платный.','No entry without payment.']],
+w:[['כתיבה','письмо (процесс)','writing'],['דיבור','речь, говорение','speech'],['הזמנה','приглашение, заказ','invitation, order'],['התקדמות','продвижение, прогресс','progress'],['תשלום','оплата','payment'],['אפשר','можно','possible'],['אסור','нельзя','forbidden'],['מותר','разрешено','allowed'],['כדאי','стоит, имеет смысл','worthwhile']],
+q:[['___ לעשן בבית החולים.',['אסור','אסורים','איסור','לאסור'],'В больнице курить нельзя.','Smoking is forbidden in the hospital.'],['Выберите имя действия от глагола:\nלהזמין',['הזמנה','זימון','זמינות','מזמין'],'Отглагольное имя от «пригласить»','Action noun of "to invite"'],['Выберите имя действия от глагола:\nלדבר',['דיבור','מדבר','הדברה','דוברות'],'Отглагольное имя от «говорить»','Action noun of "to speak"'],['Выберите имя действия от глагола:\nלהתקדם',['התקדמות','קידום','הקדמה','קדימה'],'Отглагольное имя от «продвигаться»','Action noun of "to progress"'],['בישראל ___ הרבה חומוס.',['אוכלים','אוכלת','נאכלים','לאכול'],'В Израиле едят много хумуса.','People in Israel eat a lot of hummus.'],['___ להזמין כרטיסים מראש, כי יש ביקוש גדול.',['כדאי','כדאים','כדאיות','מכדאי'],'Билеты стоит заказать заранее.','It is worth booking tickets in advance.']],
+o:[['אסור לעשן בבית החולים','В больнице курить нельзя','No smoking in the hospital','בבית החולים אסור לעשן'],['כדאי להזמין כרטיסים מראש','Билеты стоит заказать заранее','It is worth booking tickets in advance'],['אומרים שהמסעדה הזאת מצוינת','Говорят, этот ресторан отличный','They say this restaurant is excellent']]},
+{id:'c6',t:['עברית בעבודה','Иврит на работе','Hebrew at work'],
+x:['בעבודה ובמכתבים רשמיים משתמשים בביטויים קבועים ובשפה גבוהה יותר: ברצוני (אני רוצה), לגבי (בקשר ל), לבסוף.','На работе и в официальных письмах используют устойчивые выражения и более высокий стиль: ברצוני (я хотел бы), לגבי (относительно), לבסוף (в итоге).','Work and formal letters use set phrases and a higher register: ברצוני (I would like), לגבי (regarding), לבסוף (finally).'],
+e:[['ברצוני לעדכן אתכם לגבי הפרויקט.','Хочу сообщить вам новости о проекте.','I would like to update you on the project.'],['נא להשיב עד יום חמישי.','Просьба ответить до четверга.','Please reply by Thursday.']],
+w:[['לשים לב','обратить внимание','to pay attention'],['לקחת בחשבון','принять во внимание','to take into account'],['בסופו של דבר','в конечном счёте','in the end'],['בהתאם ל','в соответствии с','in accordance with'],['לגבי','относительно','regarding'],['להגיש בקשה','подать заявление','to submit a request'],['לקיים פגישה','провести встречу','to hold a meeting'],['לדחות','отложить, отклонить','to postpone, reject'],['לוח זמנים','расписание, график','schedule']],
+q:[['___ לב: המשרד סגור ביום שישי.',['שימו','תנו','קחו','עשו'],'Обратите внимание: в пятницу офис закрыт.','Please note: the office is closed on Friday.'],['צריך לקחת ___ גם את העלות.',['בחשבון','בחשבונית','לחשבון','בחישוב'],'Нужно учесть и стоимость.','The cost must also be taken into account.'],['Что противоположно по смыслу?\nלאשר בקשה',['לדחות','להגיש','לקבל','לשלוח'],'Антоним к «утвердить заявку»','Opposite of "approve a request"'],['Что значит это выражение?\nבסופו של דבר',['לבסוף','בהתחלה','בינתיים','לפעמים'],'Что значит это выражение?','What does the phrase mean?'],['ברצוני ___ בקשה לחופשה.',['להגיש','להנגיש','להתנגש','לגשת'],'Хочу подать заявление на отпуск.','I would like to submit a leave request.'],['העבודה בוצעה ___ לתוכנית.',['בהתאם','לגבי','בגלל','בשביל'],'Работа выполнена в соответствии с планом.','The work was done according to plan.']],
+o:[['שימו לב לשעות הפתיחה','Обратите внимание на часы работы','Please note the opening hours'],['ברצוני להגיש בקשה לחופשה','Хочу подать заявление на отпуск','I would like to submit a leave request'],['בסופו של דבר הפרויקט הצליח','В итоге проект удался','In the end the project succeeded','הפרויקט הצליח בסופו של דבר']]}
+]}
+];
+/* ---------- Level ד and the extra units of ג (compact format) ----------
+ mkUnit(id, title, explanation, table, examples [he,ru], words [he,ru], quiz [q,[correct,...],ru], order [he,ru,alt]) */
+const mkUnit=(id,t,x,tb,e,w,q,o)=>({id,t:['',t],x:['',x],tb,e,w,q,o:o.map(a=>[a[0],a[1],'',a[2]])});
+const level_=(id,letter,name,desc,units)=>({id,letter,name:['',name],desc:['',desc],units});
+LEVELS[2].units.push(
+mkUnit('c7','Притяжательные суффиксы','В книжном языке принадлежность выражают суффиксом: ביתי вместо הבית שלי. Во множественном числе перед суффиксом появляется י.',
+[['лицо','בית','ספרים'],['אני','ביתי','ספריי'],['אתה','ביתך','ספריך'],['הוא','ביתו','ספריו'],['היא','ביתה','ספריה'],['אנחנו','ביתנו','ספרינו'],['הם','ביתם','ספריהם']],
+[['דבריו עוררו עניין רב.','Его слова вызвали большой интерес.'],['לדעתי, ההצעה טובה.','По-моему, предложение хорошее.']],
+[['דעתי','моё мнение'],['דבריו','его слова'],['בקשתך','твоя просьба'],['עמדתה','её позиция'],['ילדינו','наши дети'],['תשובתם','их ответ'],['זכויותיו','его права'],['שמך','твоё имя'],['מכתבי','моё письмо']],
+[['השר הציג את ___. (הדעות שלו)',['דעותיו','דעותו','דעתיו','דעותיה'],'Министр представил свои взгляды.'],['קיבלנו את ___. (הבקשה שלך, זכר)',['בקשתך','בקשתו','בקשתם','בקשה שלך'],'Мы получили твою просьбу.'],['ההורים דואגים ל___. (הילדים שלהם)',['ילדיהם','ילדיו','ילדהם','ילדיהן'],'Родители заботятся о своих детях.'],['אנא כתוב את ___ המלא.',['שמך','שמותיך','שם שלך','שמיך'],'Напиши, пожалуйста, своё полное имя.'],['היא הסבירה את ___. (העמדה שלה)',['עמדתה','עמדתו','עמדתם','עמדותה'],'Она объяснила свою позицию.'],['___, זה רעיון מצוין. (לפי הדעה שלי)',['לדעתי','לדעתו','לדעתך','לדעתה'],'По-моему, это отличная идея.']],
+[['לדעתי ההצעה טובה מאוד','По-моему, предложение очень хорошее','ההצעה טובה מאוד לדעתי'],['ההורים דואגים לילדיהם','Родители заботятся о своих детях'],['אנא כתוב את שמך המלא','Напиши своё полное имя']]),
+mkUnit('c8','Составные прилагательные','Прилагательное + существительное образуют определение: קצר רוח (нетерпеливый). Согласуется первая часть: קצרת רוח. Артикль ставится перед второй: קצר הרוח.',
+[['значение','выражение'],['нетерпеливый','קצר רוח'],['долгосрочный','ארוך טווח'],['неопытный','חסר ניסיון'],['знающий','בעל ידע'],['мощный','רב עוצמה']],
+[['זו תוכנית ארוכת טווח.','Это долгосрочный план.'],['היא עובדת בעלת ניסיון רב.','Она очень опытный сотрудник.']],
+[['קצר רוח','нетерпеливый'],['ארוך טווח','долгосрочный'],['חסר ניסיון','неопытный'],['בעל ידע','знающий'],['רב עוצמה','мощный'],['טוב לב','добросердечный'],['קל דעת','легкомысленный'],['יוצא דופן','необычный'],['חד משמעי','однозначный']],
+[['זו תוכנית ___.',['ארוכת טווח','ארוך טווח','ארוכה טווח','ארוכת הטווח'],'Это долгосрочный план.'],['העובדים החדשים עדיין ___ ניסיון.',['חסרי','חסר','חסרים','חסרות'],'Новые сотрудники пока без опыта.'],['היא אישה ___ לב.',['טובת','טוב','טובה','טובות'],'Она добросердечная женщина.'],['המנהל ___ הרוח לא חיכה לתשובה.',['קצר','קצרת','קצרי','הקצר'],'Нетерпеливый начальник не стал ждать ответа.'],['מחפשים מועמדת ___ ידע בתחום.',['בעלת','בעל','בעלי','בעלה'],'Ищем кандидата (ж.) со знаниями в этой области.'],['התשובה שלו הייתה ___.',['חד משמעית','חד משמעי','חדה משמעית','חדים משמעית'],'Его ответ был однозначным.']],
+[['זו תוכנית ארוכת טווח','Это долгосрочный план'],['היא עובדת בעלת ניסיון רב','Она очень опытный сотрудник'],['התשובה שלו הייתה חד משמעית','Его ответ был однозначным']]),
+mkUnit('c9','Разговорный и официальный стиль','У многих слов есть разговорный и официальный вариант. В письмах и на экзаменах уместен официальный.',
+[['разговорный','официальный'],['איך','כיצד'],['למה','מדוע'],['איפה','היכן'],['עוד לא','טרם'],['לעזור','לסייע'],['לקנות','לרכוש']],
+[['כיצד נוכל לסייע לך?','Чем мы можем вам помочь?'],['טרם התקבלה תשובה.','Ответ ещё не получен.']],
+[['כיצד','каким образом'],['מדוע','по какой причине'],['היכן','где (книжн.)'],['טרם','ещё не'],['מעוניין','заинтересованный'],['לסייע','оказывать помощь'],['לרכוש','приобретать'],['לשוב','возвращаться'],['להשיב','отвечать (книжн.)']],
+[['Выберите официальный вариант слова:\nאיך',['כיצד','היכן','מדוע','טרם'],'איך = כיצד (как)'],['Выберите официальный вариант слова:\nלעזור',['לסייע','לשוב','לרכוש','להשיב'],'לעזור = לסייע (помогать)'],['Выберите официальный вариант слова:\nלקנות',['לרכוש','לסייע','לרגוש','להשיב'],'לקנות = לרכוש (покупать)'],['___ קיבלנו את המסמכים, ולכן אין תשובה.',['טרם','כיצד','היכן','מעוניין'],'Мы ещё не получили документы, поэтому ответа нет.'],['אנו ___ לקבוע פגישה.',['מעוניינים','מעוניין','מעניין','לעניין'],'Мы хотели бы назначить встречу.'],['נא ___ עד סוף השבוע.',['להשיב','להתיישב','משיב','השבתם'],'Просьба ответить до конца недели.']],
+[['כיצד נוכל לסייע לך','Чем мы можем вам помочь?'],['טרם התקבלה תשובה לבקשה','Ответ на заявку ещё не получен'],['אנו מעוניינים לקבוע פגישה','Мы хотели бы назначить встречу']]),
+mkUnit('c10','Идиомы','Идиомы не всегда понятны дословно. Учите выражение целиком.',null,
+[['שברתי את הראש עד שמצאתי פתרון.','Я ломал голову, пока не нашёл решение.'],['אסביר את העניין על קצה המזלג.','Объясню дело вкратце.']],
+[['לשבור את הראש','ломать голову'],['לעשות לילות כימים','трудиться день и ночь'],['לרדת לטמיון','пропасть впустую'],['על קצה המזלג','вкратце'],['נפל לו האסימון','до него дошло'],['בראש ובראשונה','прежде всего'],['לעמוד על שלו','стоять на своём'],['להוריד פרופיל','не высовываться'],['לטמון את הראש בחול','прятать голову в песок']],
+[['הצוות עשה ___ כדי לסיים בזמן.',['לילות כימים','לילות ככוכבים','ימים כחודשים','לילה ובוקר'],'Команда трудилась день и ночь, чтобы успеть.'],['כל ההשקעה ירדה ___.',['לטמיון','למטבח','לחשבון','לטיול'],'Все вложения пропали впустую.'],['רק אחרי שעה נפל לו ___.',['האסימון','הארנק','המפתח','הכובע'],'Только через час до него дошло.'],['אספר לכם על הפרויקט על קצה ___.',['המזלג','הסכין','הכפית','הצלחת'],'Расскажу о проекте вкратце.'],['___ ובראשונה, תודה לכולם.',['בראש','ביד','בלב','בפה'],'Прежде всего, спасибо всем.'],['למרות הלחץ, היא עמדה על ___.',['שלה','שלו','שלך','שלי'],'Несмотря на давление, она стояла на своём.']],
+[['שברתי את הראש עד שמצאתי פתרון','Я ломал голову, пока не нашёл решение'],['כל ההשקעה ירדה לטמיון','Все вложения пропали впустую'],['אסביר את העניין על קצה המזלג','Объясню вкратце','על קצה המזלג אסביר את העניין']]),
+mkUnit('c11','Пословицы и изречения','Изречения из Танаха и Мишны часто цитируют в речи и прессе.',null,
+[['סוף מעשה במחשבה תחילה.','Результат дела зависит от изначального замысла.'],['אל תסתכל בקנקן אלא במה שיש בו.','Смотри не на кувшин, а на то, что в нём.']],
+[['פתגם','пословица'],['קנקן','кувшин'],['מעשה','дело, поступок'],['מחשבה','мысль'],['התחלה','начало'],['חכם','мудрец'],['שמן','масло'],['מרובה','многое'],['תחילה','сначала']],
+[['אל תסתכל ב___ אלא במה שיש בו.',['קנקן','כוס','בית','ספר'],'Смотри не на кувшин, а на содержимое.'],['סוף מעשה ב___ תחילה.',['מחשבה','התחלה','עבודה','תקווה'],'Сначала обдумай, потом делай.'],['כל ההתחלות ___.',['קשות','קשים','קלה','קשה'],'Всякое начало трудно.'],['תפסת מרובה לא ___.',['תפסת','לקחת','קיבלת','מצאת'],'Погонишься за многим - ничего не получишь.'],['איזהו חכם? ה___ מכל אדם.',['לומד','מלמד','עובד','שואל'],'Кто мудр? Тот, кто учится у каждого.'],['טוב שם משמן ___.',['טוב','זית','חדש','ישן'],'Доброе имя лучше дорогого масла.']],
+[['סוף מעשה במחשבה תחילה','Сначала обдумай, потом делай'],['כל ההתחלות קשות','Всякое начало трудно'],['טוב שם משמן טוב','Доброе имя лучше дорогого масла']]),
+mkUnit('c12','Новые ивритские слова','Академия языка иврит предлагает ивритские слова вместо заимствований. Часть из них прижилась, часть звучит официально.',
+[['заимствование','иврит'],['אינטרנט','מרשתת'],['אפליקציה','יישומון'],['סימולציה','הדמיה'],['פרויקט','מיזם'],['פידבק','משוב'],['אונליין','מקוון']],
+[['שלחתי לך מסרון.','Я послал тебе смс.'],['הקורס מתקיים באופן מקוון.','Курс проходит онлайн.']],
+[['מרשתת','интернет'],['יישומון','приложение'],['מסרון','смс'],['משוב','обратная связь'],['מיזם','проект'],['הדמיה','симуляция'],['מקוון','онлайн'],['עדכון','обновление'],['תקלה','неисправность']],
+[['Ивритское слово для заимствования:\nפידבק',['משוב','מיזם','מסרון','מקוון'],'פידבק = משוב'],['Ивритское слово для заимствования:\nפרויקט',['מיזם','משוב','תקלה','הדמיה'],'פרויקט = מיזם'],['Ивритское слово для заимствования:\nסימולציה',['הדמיה','עדכון','מרשתת','יישומון'],'סימולציה = הדמיה'],['Ивритское слово для заимствования:\nאפליקציה',['יישומון','מסרון','מרשתת','משוב'],'אפליקציה = יישומון'],['יש ___ במערכת, ואי אפשר להתחבר.',['תקלה','מסרון','הדמיה','מיזם'],'В системе сбой, подключиться нельзя.'],['התקנתי ___ חדש בטלפון.',['יישומון','מרשתת','תקלה','הדמיה'],'Я установил в телефон новое приложение.']],
+[['שלחתי לך מסרון הבוקר','Утром я послал тебе смс','הבוקר שלחתי לך מסרון'],['הקורס מתקיים באופן מקוון','Курс проходит онлайн'],['נשמח לקבל מכם משוב','Будем рады вашему отзыву']])
+);
+LEVELS.push(
+level_('d','ד','Ульпан далет','Высокий уровень: придаточные, язык новостей и права, аргументация, язык Танаха и мудрецов',[
+mkUnit('d1','Косвенная речь','Косвенная речь вводится через ש или более книжное כי. Вопрос без вопросительного слова вводится через אם. Просьбу можно передать так: ביקש ש + будущее или ביקש מ... + инфинитив.',
+[['прямая речь','косвенная речь'],['הוא אמר: "אני עייף"','הוא אמר שהוא עייף'],['היא שאלה: "אתה בא?"','היא שאלה אם הוא בא'],['הוא ביקש: "תעזרי לי"','הוא ביקש שתעזור לו']],
+[['דני אמר שהוא יגיע מאוחר.','Дани сказал, что придёт поздно.'],['שאלו אותי אם אני מרוצה.','Меня спросили, доволен ли я.']],
+[['להודיע','сообщать'],['לטעון','утверждать'],['להבטיח','обещать'],['להודות','признавать, благодарить'],['להכחיש','отрицать'],['להציע','предлагать'],['לדווח','докладывать'],['להזהיר','предупреждать'],['לתהות','задаваться вопросом']],
+[['היא שאלה אותי ___ אני מגיע לישיבה.',['אם','ש','כי','אילו'],'Она спросила, приду ли я на заседание.'],['המנהל אמר ___ הפגישה נדחתה.',['כי','את','לכן','כדי'],'Начальник сказал, что встреча перенесена.'],['הוא ביקש ממני ___ לו את הקובץ.',['לשלוח','שלחתי','אשלח','שולח'],'Он попросил меня прислать ему файл.'],['רונה אמרה: "אני אבוא". רונה אמרה שהיא ___.',['תבוא','אבוא','יבוא','תבואי'],'Рона сказала, что придёт.'],['לא ברור לי ___ הוא עזב.',['מדוע','כדי','אלא','לכן'],'Мне непонятно, почему он ушёл.'],['הרופא הזהיר אותו ___ יפסיק לעשן, מצבו יחמיר.',['שאם לא','שכדי','אם ש','שלכן'],'Врач предупредил: если не бросит курить, станет хуже.']],
+[['דני אמר שהוא יגיע מאוחר','Дани сказал, что придёт поздно'],['היא שאלה אם אני מרוצה','Она спросила, доволен ли я'],['הוא ביקש ממני לשלוח את הקובץ','Он попросил меня прислать файл']]),
+mkUnit('d2','Придаточные с «который»','Определительное придаточное вводится через ש или книжное אשר. Если «который» стоит с предлогом, предлог получает местоименный суффикс: העיר שבה נולדתי.',
+[['форма','пример'],['שבו / שבה','הבית שבו גדלתי'],['שעליו','הנושא שעליו דיברנו'],['שאליו','המקום שאליו נסענו'],['שממנו','האדם שממנו למדתי']],
+[['זו העיר שבה נולדתי.','Это город, где я родился.'],['העובד אשר זכה בפרס הוא חבר שלי.','Сотрудник, получивший приз, мой друг.']],
+[['שבו','в котором'],['שעליו','о котором'],['שאליו','к которому'],['אשר','который (книжн.)'],['נושא','тема'],['תקופה','период'],['סיבה','причина'],['אופן','способ'],['היכן ש','там, где']],
+[['הנושא ___ דיברנו חשוב מאוד.',['שעליו','שאליו','שבהם','שעליה'],'Тема, о которой мы говорили, очень важна.'],['זו הדירה ___ גרנו עשר שנים.',['שבה','שבו','שעליה','שממנה'],'Это квартира, где мы жили десять лет.'],['האיש ___ קיבלתי את העצה הוא מורה.',['שממנו','שאליו','שבו','שממנה'],'Человек, от которого я получил совет, учитель.'],['אלה החברים ___ אני מתגעגע.',['שאליהם','שעליהם','שאותם','שבהם'],'Это друзья, по которым я скучаю.'],['הספר ___ קניתי אתמול מעניין.',['שאותו','שאליו','שממנה','שאותה'],'Книга, которую я купил вчера, интересная.'],['התקופה ___ למדתי באוניברסיטה הייתה נפלאה.',['שבה','שבו','שאליה','שממנו'],'Время учёбы в университете было замечательным.']],
+[['זו העיר שבה נולדתי','Это город, где я родился'],['הנושא שעליו דיברנו חשוב מאוד','Тема, о которой мы говорили, очень важна'],['האיש שגר לידנו הוא רופא','Человек, живущий рядом, врач']]),
+mkUnit('d3','Группы корней (גזרות)','У некоторых корней есть «слабая» буква (ה, ו, י, נ), поэтому формы отличаются от обычной модели.',
+[['тип','инфинитив','прошедшее','будущее'],['ל"ה','לקנות','קנה','יקנה'],['ע"ו','לקום','קם','יקום'],['פ"י','לשבת','ישב','ישב'],['פ"נ','לתת','נתן','ייתן']],
+[['קמתי בשש ורצתי בפארק.','Я встал в шесть и бегал в парке.'],['הוא ייתן לך תשובה מחר.','Он даст тебе ответ завтра.']],
+[['לקום','вставать'],['לרוץ','бегать'],['לשבת','сидеть'],['לרדת','спускаться'],['לדעת','знать'],['לתת','давать'],['לנסוע','ехать'],['לבנות','строить'],['לשיר','петь']],
+[['אתמול ___ מוקדם מאוד. (אני, לקום)',['קמתי','קמה','אקום','קום'],'Вчера я встал очень рано.'],['מחר הוא ___ לך את הכסף. (לתת)',['ייתן','נתן','תיתנו','לתת'],'Завтра он отдаст тебе деньги.'],['היא ___ ליד החלון עכשיו. (לשבת)',['יושבת','ישבה','תשב','לשבת'],'Она сейчас сидит у окна.'],['בשנה הבאה הם ___ בית חדש. (לבנות)',['יבנו','בנו','בונה','יבנה'],'В следующем году они построят новый дом.'],['אתם ___ את התשובה? (לדעת, הווה)',['יודעים','יודע','ידעתי','לדעת'],'Вы знаете ответ?'],['כשהייתי ילד, ___ כל בוקר. (לרוץ)',['רצתי','ארוץ','רוץ','רצים'],'В детстве я бегал каждое утро.']],
+[['קמתי מוקדם ורצתי בפארק','Я встал рано и бегал в парке'],['הוא ייתן לך תשובה מחר','Он даст тебе ответ завтра','מחר הוא ייתן לך תשובה'],['אנחנו נוסעים לצפון בסוף השבוע','Мы едем на север в выходные','בסוף השבוע אנחנו נוסעים לצפון']]),
+mkUnit('d4','Причастие состояния (פעול)','Форма пауль описывает состояние как результат действия: סגור (закрыт). Нифаль описывает само событие: נסגר (закрылся). Согласуется как прилагательное: סגור, סגורה, סגורים, סגורות.',
+[['событие','состояние'],['החלון נסגר','החלון סגור'],['הדלת נפתחה','הדלת פתוחה'],['המכתב נכתב','המכתב כתוב'],['החניה נאסרה','החניה אסורה']],
+[['המשרד סגור היום.','Офис сегодня закрыт.'],['הכול כתוב בחוזה.','Всё написано в договоре.']],
+[['סגור','закрытый'],['פתוח','открытый'],['כתוב','написанный'],['חתום','подписанный'],['שבור','сломанный'],['שמור','сохранённый, зарезервированный'],['עסוק','занятый'],['ידוע','известный'],['קשור','связанный']],
+[['אי אפשר להיכנס, הדלת ___.',['סגורה','סגור','נסגר','לסגור'],'Войти нельзя, дверь закрыта.'],['החוזה כבר ___ על ידי שני הצדדים.',['חתום','חתומה','לחתום','חותמים'],'Договор уже подписан обеими сторонами.'],['החלונות ___, ולכן קר בחדר.',['פתוחים','פתוחות','פתוח','לפתוח'],'Окна открыты, поэтому в комнате холодно.'],['אני לא יכול עכשיו, אני ___ מאוד.',['עסוק','עסוקים','לעסוק','עסקה'],'Сейчас не могу, я очень занят.'],['הכיסא ___, אל תשב עליו.',['שבור','שבורה','שבורים','לשבור'],'Стул сломан, не садись на него.'],['המקומות האלה ___ לאורחים.',['שמורים','שמורות','שמור','לשמור'],'Эти места зарезервированы для гостей.']],
+[['המשרד סגור ביום שבת','Офис закрыт в субботу','ביום שבת המשרד סגור'],['החוזה חתום על ידי שני הצדדים','Договор подписан обеими сторонами'],['הכול כתוב בהודעה ששלחתי','Всё написано в сообщении, которое я отправил']]),
+mkUnit('d5','Связующие слова','В официальной речи и статьях используют более высокие союзы: שכן (ибо), לפיכך (следовательно), אמנם... אולם (правда... однако).',null,
+[['אמנם המחיר גבוה, אולם האיכות מצוינת.','Правда, цена высока, однако качество отличное.'],['התקציב קוצץ, לפיכך הפרויקט נדחה.','Бюджет урезали, поэтому проект отложен.']],
+[['אמנם','правда, хотя'],['אולם','однако'],['לפיכך','следовательно'],['שכן','ибо, так как'],['יתר על כן','более того'],['אף כי','хотя (книжн.)'],['לאור','в свете'],['זאת ועוד','кроме того'],['מאידך','с другой стороны']],
+[['___ הוא צעיר, אולם יש לו ניסיון רב.',['אמנם','לפיכך','שכן','יתר על כן'],'Правда, он молод, однако у него большой опыт.'],['לא נוכל לאשר את הבקשה, ___ חסרים מסמכים.',['שכן','אולם','אמנם','לפיכך'],'Мы не можем одобрить заявку, так как не хватает документов.'],['ההכנסות ירדו, ___ הוחלט לצמצם הוצאות.',['לפיכך','שכן','אף כי','אמנם'],'Доходы упали, поэтому решили сократить расходы.'],['השירות איטי. ___, הוא גם יקר.',['יתר על כן','לפיכך','אף כי','שכן'],'Сервис медленный. Более того, он дорогой.'],['___ הנתונים החדשים, יש לעדכן את התוכנית.',['לאור','שכן','אולם','אף כי'],'В свете новых данных план нужно обновить.'],['___ ניסה מאוד, לא הצליח.',['אף כי','לאור','לפיכך','יתר על כן'],'Хотя он очень старался, не вышло.']],
+[['אמנם המחיר גבוה אולם האיכות מצוינת','Цена высока, однако качество отличное'],['לאור הנתונים יש לעדכן את התוכנית','В свете данных план нужно обновить','יש לעדכן את התוכנית לאור הנתונים'],['ההכנסות ירדו ולפיכך צומצמו ההוצאות','Доходы упали, и поэтому расходы сократили']]),
+mkUnit('d6','Язык новостей','В новостях много пассивных форм и устойчивых выражений: על פי (согласно), נמסר (сообщено), צפוי (ожидается).',null,
+[['על פי הדיווח, המחירים צפויים לעלות.','Согласно сообщению, цены, как ожидается, вырастут.'],['מהעירייה נמסר כי העבודות יסתיימו בקרוב.','В мэрии сообщили, что работы скоро закончатся.']],
+[['ממשלה','правительство'],['כנסת','кнессет'],['בחירות','выборы'],['כלכלה','экономика'],['הפגנה','демонстрация'],['החלטה','решение'],['צפוי','ожидаемый'],['על פי','согласно'],['נמסר','сообщено']],
+[['על ___ הדיווח, אין נפגעים.',['פי','יד','מנת','אף'],'По сообщению, пострадавших нет.'],['המחירים צפויים ___ בחודש הבא.',['לעלות','עולים','יעלו','עלו'],'Цены, как ожидается, вырастут в следующем месяце.'],['מהמשרד ___ כי הנושא בבדיקה.',['נמסר','נמסרה','מסרה','למסור'],'В министерстве сообщили, что вопрос проверяется.'],['הממשלה ___ על תוכנית חדשה.',['הודיעה','הודיע','הודיעו','להודיע'],'Правительство объявило о новом плане.'],['אלפי אנשים ___ בהפגנה.',['השתתפו','השתתף','השתתפה','להשתתף'],'Тысячи людей участвовали в демонстрации.'],['הבחירות ___ בעוד שלושה חודשים.',['יתקיימו','התקיימו','יתקיים','תתקיים'],'Выборы состоятся через три месяца.']],
+[['המחירים צפויים לעלות בחודש הבא','Цены вырастут в следующем месяце','בחודש הבא המחירים צפויים לעלות'],['הממשלה הודיעה על תוכנית חדשה','Правительство объявило о новом плане'],['אלפי אנשים השתתפו בהפגנה','Тысячи людей участвовали в демонстрации']]),
+mkUnit('d7','Инфинитив вместо «когда»','В высоком стиле «когда он прибыл» можно выразить инфинитивом с предлогом и суффиксом: בהגיעו = כשהגיע.',
+[['обычно','книжно'],['כשהגעתי','בהגיעי'],['כשהגיע','בהגיעו'],['כשהגיעה','בהגיעה'],['כשנכנס','בהיכנסו'],['כשחזרו','בשובם']],
+[['בהגיעו לארץ, החל ללמוד עברית.','По прибытии в страну он начал учить иврит.'],['עם סיום הלימודים, מצאה עבודה.','По окончании учёбы она нашла работу.']],
+[['בהגיעו','по его прибытии'],['בבואי','когда я пришёл'],['בצאתך','при твоём выходе'],['בשובם','по их возвращении'],['בהיותו','будучи (он)'],['עם סיום','по окончании'],['בעת','во время'],['טרם','прежде чем, ещё не'],['החל','начал (книжн.)']],
+[['___ ילד, גר בחיפה.',['בהיותו','בהיותה','כשהיותו','להיותו'],'Будучи ребёнком, он жил в Хайфе.'],['___ לארץ, התחילה ללמוד עברית. (היא)',['בהגיעה','בהגיעם','להגיעה','הגיעה'],'Прибыв в страну, она начала учить иврит.'],['___ מהעבודה, הם הלכו לים.',['בשובם','בשובו','בשובה','שובם'],'Вернувшись с работы, они пошли на море.'],['Книжный вариант:\nכשהגעתי',['בהגיעי','בהגיעו','בהגיעך','הגעתי'],'כשהגעתי = בהגיעי (когда я прибыл)'],['___ הלימודים חיפשתי עבודה.',['עם סיום','עם סיים','בסיים','כשסיום'],'По окончании учёбы я искал работу.'],['נא לכבות את האור ___ מהחדר.',['בצאתכם','בצאתו','בצאתי','יצאתם'],'Выходя из комнаты, выключите свет.']],
+[['בהגיעו לארץ החל ללמוד עברית','По прибытии он начал учить иврит','החל ללמוד עברית בהגיעו לארץ'],['עם סיום הלימודים מצאה עבודה','По окончании учёбы она нашла работу','מצאה עבודה עם סיום הלימודים'],['בשובם מהעבודה הלכו לים','Вернувшись с работы, они пошли на море','הלכו לים בשובם מהעבודה']]),
+mkUnit('d8','Аргументированный текст','Структура: тезис (טענה), доводы (נימוקים), возражение и вывод (מסקנה).',
+[['часть','выражение'],['тезис','לטענתי...'],['довод','הנימוק הראשון הוא...'],['дополнение','נוסף על כך...'],['возражение','יש הטוענים כי...'],['вывод','לסיכום...']],
+[['מן הנתונים אפשר להסיק שהשיטה יעילה.','Из данных можно заключить, что метод эффективен.'],['יש הטוענים כי המחיר גבוה מדי.','Некоторые утверждают, что цена слишком высока.']],
+[['טענה','тезис'],['נימוק','довод'],['מסקנה','вывод'],['לסיכום','в заключение'],['נוסף על כך','в дополнение к этому'],['ראיה','доказательство'],['להסיק','делать вывод'],['מחקר','исследование'],['השערה','гипотеза']],
+[['___, לדעתי יש להרחיב את התחבורה הציבורית.',['לסיכום','יש הטוענים','להסיק','מחקר'],'В заключение: на мой взгляд, общественный транспорт нужно расширить.'],['מן הנתונים אפשר ___ שהשיטה יעילה.',['להסיק','להסיע','להשיג','לסוק'],'Из данных можно заключить, что метод эффективен.'],['___ הטוענים כי הלמידה מרחוק פחות יעילה.',['יש','זה','היה','מה'],'Некоторые утверждают, что дистанционная учёба менее эффективна.'],['נוסף ___ כך, העלות נמוכה.',['על','את','של','עם'],'К тому же стоимость низкая.'],['המסקנה ___ מן המחקר ברורה.',['העולה','העולים','עולות','לעלות'],'Вывод из исследования ясен.'],['הוא טען כך, אך לא הביא שום ___.',['ראיה','ראות','ראווה','ראיון'],'Он это утверждал, но не привёл доказательств.']],
+[['מן הנתונים אפשר להסיק שהשיטה יעילה','Из данных можно заключить, что метод эффективен','אפשר להסיק מן הנתונים שהשיטה יעילה'],['נוסף על כך העלות נמוכה','К тому же стоимость низкая'],['יש הטוענים כי התוכנית יקרה מדי','Некоторые утверждают, что план слишком дорог']]),
+mkUnit('d9','Юридический стиль','Язык договоров и официальных документов: בכפוף ל (при условии), לרבות (включая), למעט (за исключением), חרף (вопреки).',null,
+[['המשרד פתוח כל השבוע, למעט יום שבת.','Офис открыт всю неделю, кроме субботы.'],['הבקשה תאושר בכפוף להצגת מסמכים.','Заявку одобрят при предъявлении документов.']],
+[['בכפוף ל','при условии (чего-то)'],['לרבות','включая'],['למעט','за исключением'],['הואיל ו','поскольку'],['חרף','вопреки'],['ובלבד ש','при условии, что'],['אלא אם כן','разве только если'],['לאלתר','незамедлительно'],['תוקף','юридическая сила']],
+[['Вставьте «включая»:\nכל העובדים, ___ המנהלים, חייבים להשתתף.',['לרבות','למעט','חרף','הואיל'],'Все сотрудники, включая руководителей, обязаны участвовать.'],['Вставьте «за исключением»:\nהספרייה פתוחה כל השבוע, ___ יום שבת.',['למעט','לרבות','חרף','ובלבד'],'Библиотека открыта всю неделю, кроме субботы.'],['ההנחה תינתן ___ להצגת תעודה.',['בכפוף','הואיל','לרבות','חרף'],'Скидка даётся при предъявлении удостоверения.'],['___ והמועד חלף, הבקשה נדחתה.',['הואיל','חרף','לרבות','למעט'],'Поскольку срок истёк, заявку отклонили.'],['___ הקשיים, הפרויקט הושלם בזמן.',['חרף','בכפוף','הואיל','ובלבד'],'Вопреки трудностям, проект завершён вовремя.'],['אפשר לבטל את ההזמנה, ___ שתודיעו מראש.',['ובלבד','למעט','לרבות','חרף'],'Заказ можно отменить при условии, что вы сообщите заранее.']],
+[['ההנחה תינתן בכפוף להצגת תעודה','Скидка даётся при предъявлении удостоверения'],['חרף הקשיים הפרויקט הושלם בזמן','Вопреки трудностям проект завершён вовремя','הפרויקט הושלם בזמן חרף הקשיים'],['הספרייה פתוחה כל השבוע למעט יום שבת','Библиотека открыта всю неделю кроме субботы']]),
+mkUnit('d10','Нормативная грамматика','Частые ошибки: числительные с артиклем (שלושת הילדים) и существительные, род которых не угадать по окончанию во множественном числе.',
+[['конструкция','правильно'],['трое (м.р.)','שלושת הילדים'],['три (ж.р.)','שלוש הבנות'],['300','שלוש מאות'],['3000','שלושת אלפים']],
+[['שלושת החברים נפגשו שוב.','Трое друзей снова встретились.'],['ערים גדולות ושולחנות ארוכים.','Большие города и длинные столы.']],
+[['שולחנות','столы'],['חלונות','окна'],['נשים','женщины'],['ביצים','яйца'],['אבנים','камни'],['שנים','годы'],['מקומות','места'],['ערים','города'],['אבות','отцы']],
+[['___ החברים נפגשו שוב.',['שלושת','שלושה','שלוש','השלושה'],'Трое друзей снова встретились.'],['יש בעיר הזאת הרבה מקומות ___.',['יפים','יפות','יפה','היפות'],'В этом городе много красивых мест.'],['קניתי ביצים ___.',['טריות','טריים','טרי','טרייה'],'Я купил свежие яйца.'],['בארץ יש כמה ערים ___.',['גדולות','גדולים','גדול','גדולה'],'В стране есть несколько больших городов.'],['הספר עולה ___ שקלים.',['שלוש מאות','שלושה מאות','שלושת מאה','שלוש מאה'],'Книга стоит триста шекелей.'],['השולחנות ___ עומדים בחדר.',['הארוכים','הארוכות','ארוכים','הארוך'],'Длинные столы стоят в комнате.']],
+[['שלושת החברים נפגשו שוב אתמול','Трое друзей вчера снова встретились','אתמול שלושת החברים נפגשו שוב'],['הספר עולה שלוש מאות שקלים','Книга стоит триста шекелей'],['קניתי ביצים טריות בשוק','Я купил на рынке свежие яйца','קניתי בשוק ביצים טריות']]),
+mkUnit('d11','Выражения мудрецов','Многие выражения из Мишны и Талмуда живы в современной речи, особенно в деловой и юридической.',null,
+[['בדיעבד, זו הייתה החלטה טובה.','Задним числом видно: это было хорошее решение.'],['אם למבוגרים זה קשה, על אחת כמה וכמה לילדים.','Если взрослым трудно, то детям тем более.']],
+[['על אחת כמה וכמה','тем более'],['מכל מקום','во всяком случае'],['לכתחילה','изначально'],['בדיעבד','задним числом'],['הלכה למעשה','на практике'],['קל וחומר','вывод от меньшего к большему'],['אדרבה','напротив, пожалуйста'],['מן הסתם','вероятно'],['לפי שעה','пока что']],
+[['___ התברר שצדקת.',['בדיעבד','לכתחילה','אדרבה','כלל'],'Задним числом выяснилось, что ты был прав.'],['אם אני לא הצלחתי, על אחת כמה ___ הוא.',['וכמה','ומה','ואיך','וכך'],'Если не вышло у меня, то у него и подавно.'],['אולי תבוא ואולי לא; ___, תודיע לי.',['מכל מקום','לכתחילה','קל וחומר','בדיעבד'],'Придёшь или нет - в любом случае сообщи.'],['עדיף היה לא להתחיל בזה מ___.',['לכתחילה','בדיעבד','אדרבה','שעה'],'Лучше было вообще это не начинать.'],['זה מפריע לך? ___, אני שמח שבאת!',['אדרבה','בדיעבד','קל וחומר','לכתחילה'],'Тебе это мешает? Напротив, я рад, что ты пришёл!'],['הוא לא ענה; ___ הוא עסוק.',['מן הסתם','אדרבה','הלכה למעשה','קל וחומר'],'Он не ответил - вероятно, занят.']],
+[['בדיעבד זו הייתה החלטה טובה','Задним числом это было хорошее решение','זו הייתה החלטה טובה בדיעבד'],['מכל מקום תודיע לי מחר','Во всяком случае сообщи мне завтра'],['הוא מן הסתם עסוק עכשיו','Он, вероятно, сейчас занят','מן הסתם הוא עסוק עכשיו']]),
+mkUnit('d12','Библейский иврит','В Танахе часто встречается «перевёртывающий вав»: форма, похожая на будущее, с приставкой ו обозначает прошедшее: ויאמר = и сказал.',
+[['в Танахе','сегодня'],['ויאמר','והוא אמר'],['ותלך','והיא הלכה'],['אנוכי','אני'],['עתה','עכשיו']],
+[['ויאמר אלוהים יהי אור, ויהי אור.','И сказал Бог: да будет свет. И стал свет.'],['לך לך מארצך.','Уходи из земли твоей.']],
+[['ויאמר','и сказал'],['ויהי','и было'],['וילך','и пошёл'],['אנוכי','я (библ.)'],['הנה','вот'],['עתה','ныне'],['פן','чтобы не'],['מאומה','ничего'],['אף','также, даже']],
+[['Что означает эта форма?\nויאמר',['והוא אמר','והוא יאמר','והיא אמרה','והם אמרו'],'ויאמר = и он сказал'],['Что означает эта форма?\nותלך',['והיא הלכה','והוא הלך','והם הלכו','ואני אלך'],'ותלך = и она пошла'],['Современное соответствие:\nאנוכי',['אני','אתה','אנחנו','הוא'],'אנוכי = я'],['Современное соответствие:\nעתה',['עכשיו','אז','מחר','אתה'],'עתה = сейчас'],['ויהי ___, ויהי בוקר.',['ערב','ערבים','ערבית','לערב'],'И был вечер, и было утро.'],['Современное соответствие:\nמאומה',['שום דבר','משהו','הכול','מישהו'],'מאומה = ничего']],
+[['ויהי ערב ויהי בוקר','И был вечер, и было утро'],['לך לך מארצך','Уходи из земли твоей'],['יהי אור ויהי אור','Да будет свет. И стал свет']])
+])
+);
+/* level nicknames shown as the main title; the ulpan name stays underneath */
+['Скорлупа','Чушпан','Пацан','Авторитет'].forEach((n,i)=>LEVELS[i].nick=n);
+/* ---------- Dialogues with the teacher Mira ----------
+   step: t = teacher line [he, ru]; o = replies [he, ru, ok, hint-if-wrong] */
+const TEACHER='Бьянка';
+const DIALOGS=[
+{id:'a1',lv:'a',icon:'👋',t:'Знакомство',s:[
+ {t:['שלום! אני ביאנקה, הַמּוֹרָה שֶׁלָּךְ. איך קוראים לָךְ?','Привет! Я Бьянка, твоя учительница. Как тебя зовут?'],o:[['קוראים לי דאשה.','Меня зовут Даша.',1],['אני בסדר, תודה.','Я в порядке, спасибо.',0,'Бьянка спрашивает, как тебя зовут.'],['להתראות!','До свидания!',0,'Разговор только начинается.']]},
+ {t:['נעים מאוד, דאשה! מאיפה את?','Очень приятно, Даша! Откуда ты?'],o:[['אני מרוסיה.','Я из России.',1],['אני מאוקראינה.','Я из Украины.',1],['אני בת עשרים.','Мне двадцать лет.',0,'Вопрос «откуда?» — מאיפה.']]},
+ {t:['ואיפה את גרה עכשיו?','А где ты живёшь сейчас?'],o:[['אני גרה בישראל.','Я живу в Израиле.',1],['אני גר בישראל.','Я живу в Израиле (м. р.).',0,'О себе женщина говорит גרה, а גר — мужской род.'],['אני הולכת לעבודה.','Я иду на работу.',0,'Вопрос «где ты живёшь?».']]},
+ {t:['מצוין! את מדברת עברית יפה.','Отлично! Ты красиво говоришь на иврите.'],o:[['תודה רבה!','Большое спасибо!',1],['סליחה, איפה התחנה?','Извините, где остановка?',0,'На комплимент отвечают «спасибо».']]}],
+ end:['להתראות, דאשה! נתראה בשיעור הבא.','До свидания, Даша! Увидимся на следующем уроке.']},
+{id:'a2',lv:'a',icon:'☕',t:'В кафе',s:[
+ {t:['בוקר טוב! מה את רוצה לשתות?','Доброе утро! Что ты хочешь выпить?'],o:[['קפה הפוך, בבקשה.','Капучино, пожалуйста.',1],['תה, בבקשה.','Чай, пожалуйста.',1],['אני רוצה לישון.','Я хочу спать.',0,'Тебя спрашивают о напитке.']]},
+ {t:['גדול או קטן?','Большой или маленький?'],o:[['קטן, בבקשה.','Маленький, пожалуйста.',1],['כן, בבקשה.','Да, пожалуйста.',0,'Нужно выбрать: большой или маленький.']]},
+ {t:['משהו לאכול? יש לנו קרואסון ועוגה.','Что-нибудь поесть? У нас есть круассан и торт.'],o:[['קרואסון אחד, בבקשה.','Один круассан, пожалуйста.',1],['לא, תודה.','Нет, спасибо.',1],['אחת עוגה, בבקשה.','Одна торт, пожалуйста.',0,'Число «одна» ставится после слова: עוגה אחת.']]},
+ {t:['בבקשה. זה שלושים שקל.','Пожалуйста. Это тридцать шекелей.'],o:[['אפשר לשלם בכרטיס?','Можно заплатить картой?',1],['כמה זה עולה?','Сколько это стоит?',0,'Цену уже назвали: тридцать шекелей.']]}],
+ end:['תודה! יום נעים!','Спасибо! Хорошего дня!']},
+{id:'b1',lv:'b',icon:'🏖️',t:'Планы на выходные',s:[
+ {t:['סַפְּרִי לי על הערב של אתמול.','Расскажи мне про вчерашний вечер.'],o:[['ראיתי סרט עם חברה.','Я смотрела фильм с подругой.',1],['אני אראה סרט.','Я посмотрю фильм.',0,'«Вчера» — нужно прошедшее время.'],['ראית סרט עם חברה.','Ты смотрела фильм с подругой.',0,'ראית — «ты видела». О себе: ראיתי.']]},
+ {t:['ומה תעשי בסוף השבוע?','А что ты будешь делать на выходных?'],o:[['אני אסע לים.','Я поеду на море.',1],['נסעתי לים.','Я ездила на море.',0,'Вопрос о будущем — нужно будущее время.']]},
+ {t:['עם מי תיסעי?','С кем ты поедешь?'],o:[['עם המשפחה שלי.','С моей семьёй.',1],['באוטובוס.','На автобусе.',0,'Вопрос «с кем?», а не «на чём?».']]},
+ {t:['כדאי לקחת כובע, יהיה חם מאוד.','Стоит взять шляпу, будет очень жарко.'],o:[['תודה על העצה!','Спасибо за совет!',1],['היה קר מאוד.','Было очень холодно.',0,'Бьянка даёт совет — поблагодари её.']]}],
+ end:['שיהיה לָךְ סוף שבוע נהדר!','Отличных тебе выходных!']},
+{id:'b2',lv:'b',icon:'🩺',t:'У врача',s:[
+ {t:['שלום, מה קרה? מה כּוֹאֵב לָךְ?','Здравствуй, что случилось? Что у тебя болит?'],o:[['כואב לי הראש.','У меня болит голова.',1],['אני כואבת ראש.','Я болю голову.',0,'На иврите говорят «болит мне голова»: כואב לי הראש.']]},
+ {t:['ממתי זה כואב?','С какого времени болит?'],o:[['מאתמול בבוקר.','Со вчерашнего утра.',1],['עד מחר.','До завтра.',0,'«С какого времени» — нужен предлог מ (с).']]},
+ {t:['יש לָךְ גם חום?','У тебя есть и температура?'],o:[['כן, קצת. שלושים ושמונה.','Да, немного. Тридцать восемь.',1],['כן, יש לי קר.','Да, у меня холодно.',0,'«Мне холодно» — קר לי, но спрашивают о температуре.']]},
+ {t:['קחי את התרופה הזאת פעמיים ביום ותשתי הרבה מים.','Принимай это лекарство дважды в день и пей много воды.'],o:[['בסדר, תודה רבה.','Хорошо, большое спасибо.',1],['אני לא שותה תרופות.','Я не пью лекарства.',0,'Врач даёт совет — вежливо согласись.']]}],
+ end:['רפואה שלמה! תרגישי טוב.','Скорейшего выздоровления! Поправляйся.']},
+{id:'c1',lv:'c',icon:'💼',t:'Собеседование',s:[
+ {t:['שלום דאשה, סַפְּרִי לי קצת על הניסיון שֶׁלָּךְ.','Здравствуй, Даша, расскажи немного о своём опыте.'],o:[['אני עובדת כבר חמש שנים בתחום השיווק.','Я уже пять лет работаю в сфере маркетинга.',1],['עבדתי מחר בתחום השיווק.','Я работала завтра в маркетинге.',0,'«Завтра» не сочетается с прошедшим временем.']]},
+ {t:['למה את רוצה לעבוד בחברה שלנו?','Почему ты хочешь работать в нашей компании?'],o:[['כי אני רוצה להתפתח מקצועית.','Потому что я хочу развиваться профессионально.',1],['כי אני רוצה לעבוד בחברה שלכם.','Потому что я хочу работать в вашей компании.',0,'Нужна причина, а не повтор вопроса.']]},
+ {t:['מה החוזקות שֶׁלָּךְ?','Какие у тебя сильные стороны?'],o:[['אני אחראית ויודעת לעבוד בצוות.','Я ответственная и умею работать в команде.',1],['אני אחראי ויודע לעבוד בצוות.','Я ответственный и умею работать в команде (м. р.).',0,'О себе женщина говорит в женском роде: אחראית, יודעת.']]},
+ {t:['יש לָךְ שאלות אלינו?','У тебя есть к нам вопросы?'],o:[['כן, מהם תנאי העבודה?','Да, каковы условия работы?',1],['לא יודעת, אולי מחר.','Не знаю, может, завтра.',0,'На собеседовании лучше задать вопрос.']]}],
+ end:['תודה רבה. נחזור אלייך בקרוב.','Большое спасибо. Мы скоро с тобой свяжемся.']},
+{id:'c2',lv:'c',icon:'📞',t:'Звонок в службу поддержки',s:[
+ {t:['שלום, את מדברת עם שירות הלקוחות. במה אוכל לעזור?','Здравствуйте, вы говорите со службой поддержки. Чем могу помочь?'],o:[['שלום, ברצוני לברר את יתרת החשבון שלי.','Здравствуйте, я хотела бы узнать баланс своего счёта.',1],['יו, מה המצב?','Йо, как дела?',0,'Со службой поддержки говорят вежливо, а это сленг.']]},
+ {t:['אשמח לעזור. מה השם המלא שֶׁלָּךְ?','С радостью помогу. Как ваше полное имя?'],o:[['שמי דאשה.','Меня зовут Даша.',1],['שמך דאשה.','Тебя зовут Даша.',0,'שמך — «твоё имя». О себе: שמי.']]},
+ {t:['רגע אחד, בבקשה. את יכולה לחכות על הקו?','Одну минуту, пожалуйста. Можете подождать на линии?'],o:[['כמובן, אין בעיה.','Конечно, без проблем.',1],['לא, אני יכולה.','Нет, я могу.',0,'Ответ противоречит сам себе.']]},
+ {t:['תודה על הסבלנות. יש עוד משהו?','Спасибо за терпение. Что-нибудь ещё?'],o:[['לא, זה הכול. תודה על העזרה.','Нет, это всё. Спасибо за помощь.',1],['תודה על הסבלנות שלי.','Спасибо за моё терпение.',0,'Благодарят за помощь, а не за своё терпение.']]}],
+ end:['יום טוב, ותודה על הפנייה.','Хорошего дня, и спасибо за обращение.']},
+{id:'d1',lv:'d',icon:'📰',t:'Обсуждаем новости',s:[
+ {t:['את יודעת מה אמרו בחדשות על מחירי הדיור?','Ты знаешь, что говорили в новостях о ценах на жильё?'],o:[['כן, אמרו שהמחירים ימשיכו לעלות.','Да, сказали, что цены продолжат расти.',1],['כן, אמרו שאני אקנה דירה.','Да, сказали, что я куплю квартиру.',0,'Передай слова новостей, а не свои планы.']]},
+ {t:['ומה את חושבת על זה?','А что ты об этом думаешь?'],o:[['לדעתי, הממשלה צריכה לבנות יותר דירות.','По-моему, правительство должно строить больше квартир.',1],['לדעתך, הממשלה צריכה לבנות יותר דירות.','По-твоему, правительство должно строить больше квартир.',0,'לדעתך — «по-твоему». О своём мнении: לדעתי.']]},
+ {t:['אבל יש הטוענים שזה לא יעזור.','Но есть те, кто утверждает, что это не поможет.'],o:[['אמנם זה לא יפתור הכול, אך זה צעד חשוב.','Хотя это не решит всего, это важный шаг.',1],['אמנם זה צעד חשוב.','Хотя это важный шаг.',0,'После אמנם нужно противопоставление: «хотя…, но…» (אך).']]},
+ {t:['טיעון משכנע! איך את מסכמת?','Убедительный аргумент! Как ты подведёшь итог?'],o:[['לסיכום, יש לפעול בכמה דרכים במקביל.','В итоге, нужно действовать несколькими путями одновременно.',1],['לסיכום, בהתחלה.','В итоге, вначале.',0,'«В итоге» и «вначале» не сочетаются.']]}],
+ end:['דיון מצוין, דאשה. העברית שלך עשירה מאוד.','Отличная дискуссия, Даша. Твой иврит очень богатый.']},
+{id:'d2',lv:'d',icon:'📚',t:'Разговор о книге',s:[
+ {t:['מה אַתְּ קוראת בימים אלה?','Что ты читаешь в эти дни?'],o:[['אני קוראת רומן שתורגם מרוסית.','Я читаю роман, который перевели с русского.',1],['אני קוראת רומן שתרגם מרוסית.','Я читаю роман, который перевёл с русского.',0,'Роман сам не переводит: нужен пассив תורגם.']]},
+ {t:['על מה הספר?','О чём книга?'],o:[['על משפחה שעלתה לארץ בשנות התשעים.','О семье, которая репатриировалась в девяностые.',1],['על משפחה שעלה לארץ בשנות התשעים.','О семье, который репатриировался в девяностые.',0,'משפחה — женского рода: שעלתה.']]},
+ {t:['את ממליצה לי לקרוא אותו?','Ты советуешь мне его прочитать?'],o:[['בהחלט! כמו שאומרים, אין חכם כבעל ניסיון.','Конечно! Как говорят, нет мудреца лучше опытного.',1],['בהחלט לא, אני ממליצה מאוד.','Точно нет, очень советую.',0,'«Точно нет» и «очень советую» противоречат друг другу.']]},
+ {t:['אם כך, אקרא אותו בקרוב.','Если так, я скоро её прочитаю.'],o:[['אשמח לשמוע מה דעתך עליו.','Буду рада услышать твоё мнение о ней.',1],['אשמח לשמוע מה דעתי עליו.','Буду рада услышать моё мнение о ней.',0,'Мнение Бьянки — דעתך.']]}],
+ end:['שיחה מרתקת. להתראות בשיעור הבא!','Увлекательный разговор. До встречи на следующем уроке!']}
+];
+const PRAISE=['יפה מאוד!','נכון!','מצוין!','כל הכבוד!'];
+const PRAISE_RU={'יפה מאוד!':'Очень хорошо!','נכון!':'Правильно!','מצוין!':'Отлично!','כל הכבוד!':'Молодец!'};
+const ABC=[['א','אלף','—','алеф'],['ב','בית','б / в','бет'],['ג','גימל','г','гимель'],['ד','דלת','д','далет'],['ה','הא','h','hей'],['ו','ויו','в / о / у','вав'],['ז','זין','з','заин'],['ח','חית','х','хет'],['ט','טית','т','тет'],['י','יוד','й / и','йуд'],['כ ך','כף','к / х','каф'],['ל','למד','л','ламед'],['מ ם','מם','м','мем'],['נ ן','נון','н','нун'],['ס','סמך','с','самех'],['ע','עין','—','аин'],['פ ף','פא','п / ф','пей'],['צ ץ','צדי','ц','цади'],['ק','קוף','к','куф'],['ר','ריש','р','рейш'],['ש','שין','ш / с','шин'],['ת','תיו','т','тав']];
+
+/* ---------- State ---------- */
+const KEY='ulpan-progress-v1';
+const PROFILES={dasha:{label:['דאשה','Даша'],suffix:'-dasha'}};
+const isProfile=id=>Object.prototype.hasOwnProperty.call(PROFILES,id);
+const data={}, synced={}, pending={};
+let cloudOK=false;
+const AKEY='ulpan-progress-v1-auth', SKIP='ulpan-progress-v1-skip';
+const apiOn=()=>/^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL);
+let auth=null;try{auth=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}
+async function api(body){const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
+/* same shape as the Claude database, so the existing save/sync code works unchanged */
+function remoteCol(){return{doc:()=>({
+  get:async()=>{const r=await api({action:'load',token:auth.token});if(r.error){authFail(r);throw new Error(r.error)}return{exists:!!r.progress,data:()=>r.progress}},
+  set:async v=>{const r=await api({action:'save',token:auth.token,progress:v});if(r.error){authFail(r);throw new Error(r.error)}}})}}
+function authFail(r){if(r.error!=='auth')return;auth=null;try{localStorage.removeItem(AKEY)}catch(e){}col=null;cloudOK=false;go({name:'login'})}
+function startRemote(){col=remoteCol();for(const k in synced)delete synced[k];sync(prof)}
+let P, prof='main', view={name:'home'}, col=null, saveTimer=null, saving=false;
+function clean(d){const r={q:{},done:{},known:{},days:{}};if(d&&typeof d==='object'){for(const k in d.q||{})r.q[k]=Math.max(0,Math.min(100,Number(d.q[k])||0));for(const k in d.done||{})r.done[k]=!!d.done[k];for(const k in d.known||{})r.known[k]=!!d.known[k];for(const k in d.days||{})r.days[k]=!!d.days[k];}return r}
+function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function write(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(id){if(!data[id]){let d=null;try{d=JSON.parse(read(KEY+PROFILES[id].suffix))}catch(e){}data[id]=clean(d)}return data[id]}
+function save(id=prof){write(KEY+PROFILES[id].suffix,JSON.stringify(data[id]));if(col){pending[id]=true;clearTimeout(saveTimer);saveTimer=setTimeout(flush,800)}}
+const docFor=id=>col.doc('progress'+PROFILES[id].suffix);
+async function flush(){if(saving)return;saving=true;let id;while(col&&(id=Object.keys(pending)[0])){delete pending[id];try{await docFor(id).set(clean(data[id]));cloudOK=true;foot()}catch(e){col=null;foot()}}saving=false}
+async function sync(id){if(!col||synced[id])return;synced[id]=true;
+  try{const snap=await docFor(id).get(),d=load(id),c=clean(snap.exists?snap.data():null);if(snap.exists)cloudOK=true;
+    for(const k in c.q)d.q[k]=Math.max(d.q[k]||0,c.q[k]);for(const k in c.done)d.done[k]=d.done[k]||c.done[k];for(const k in c.days)d.days[k]=d.days[k]||c.days[k];for(const k in c.known)if(!(k in d.known))d.known[k]=c.known[k];
+    if(!snap.exists||JSON.stringify(c)!==JSON.stringify(clean(d)))save(id);
+    if(id===prof&&(view.name==='home'||view.name==='level'))render();else foot();
+  }catch(e){synced[id]=false}}
+function setProfile(id){prof=id;P=load(id);write(KEY+'-profile',id);try{if(location.hash!=='#'+id)location.hash=id}catch(e){}go({name:'home'});sync(id)}
+{const h=location.hash.slice(1),last=read(KEY+'-profile');prof=isProfile(h)?h:isProfile(last)?last:'dasha';P=load(prof)}
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s), app=$('#app');
+const li=()=>1; /* interface is Russian; index 1 in the UI and content arrays */
+const t=k=>S[k][li()];
+const pick=a=>a[li()];
+const tr=ru=>ru; 
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const he=(s,c='')=>`<span class="he ${c}" lang="he">${esc(s)}</span>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const sayBtn=s=>`<button class="say" data-say="${esc(s)}" aria-label="Прослушать">🔊</button>`;
+/* Russian text with Hebrew inside: isolate each Hebrew phrase so lists and "X = Y" keep their order */
+const ru=s=>String(s).split(/([\u0590-\u05FF]+(?:[ "'\-][\u0590-\u05FF]+)*)/).map((p,i)=>i%2?`<bdi>${esc(p)}</bdi>`:esc(p)).join('');
+const levelOf=id=>LEVELS.find(l=>l.id===id[0]);
+const unitOf=id=>levelOf(id).units.find(u=>u.id===id);
+const unitDone=u=>(P.q[u.id]||0)>=70;
+function on(sel,fn,root=app){root.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el))}
+
+/* ---------- Speech ---------- */
+let cloudVoice=null, heVoice=null;
+/* device Hebrew voices are clearer than the Claude voice for Hebrew; prefer known female ones */
+let heVoices=[];const VKEY=KEY+'-voice';
+const FEMALE=/carmit|hila|google|female|женск|נקב/i, MALE=/asaf|avri|male|мужск/i;
+function findVoice(){if(!('speechSynthesis' in window))return;
+  heVoices=speechSynthesis.getVoices().filter(v=>/^(he|iw)/i.test(v.lang));
+  const want=read(VKEY);
+  heVoice=heVoices.find(v=>v.name===want)||heVoices.find(v=>FEMALE.test(v.name)&&!MALE.test(v.name))||heVoices.find(v=>!MALE.test(v.name))||heVoices[0]||null;
+  voiceUI();const vp=document.getElementById('vp');if(vp){vp.outerHTML=voicePicker();bindPicker()}}
+const useCloud=()=>cloudVoice&&(read(VKEY)==='claude'||!heVoice);
+function voiceUI(){document.body.classList.toggle('novoice',!cloudVoice&&!heVoice)}
+/* vowel marks stay on screen; speech engines read plain Hebrew more reliably */
+const plain=s=>String(s).replace(/[\u0591-\u05C7]/g,'');
+function localSay(s){s=plain(s);if(!heVoice)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.voice=heVoice;u.lang=heVoice.lang;u.rate=.8;u.pitch=1.05;speechSynthesis.speak(u)}
+function say(s){s=plain(s);if(useCloud()){cloudVoice.speak(s,{language:'he',rate:.8,voice:'airy'}).catch(e=>{if(e&&e.code==='not_granted'){cloudVoice=null;voiceUI()}localSay(s)})}else localSay(s)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say)}},true);
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=findVoice;
+
+/* ---------- Views ---------- */
+const TABS=['lesson','cards','quiz','order','match','type'];
+const ICON={lesson:'📖',cards:'🃏',quiz:'❓',order:'🧩',match:'🔗',type:'✍️'};
+const SHORT={order:'Порядок',type:'Письмо'};
+const ALL=()=>LEVELS.flatMap(l=>l.units);
+const isDone=(u,k)=>k==='quiz'?unitDone(u):!!P.done[u.id+k];
+const doneCount=u=>TABS.filter(k=>isDone(u,k)).length;
+const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+/* record that something was studied today, then save */
+function touch(){P.days[dayKey(new Date())]=true;save()}
+function streak(){const d=new Date();if(!P.days[dayKey(d)])d.setDate(d.getDate()-1);let n=0;while(P.days[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+const lastKey=()=>KEY+'-last'+PROFILES[prof].suffix;
+function continueTarget(){
+  const all=ALL(),last=all.findIndex(u=>u.id===read(lastKey()));
+  const order_=last<0?all:all.slice(last).concat(all.slice(0,last));
+  const u=order_.find(x=>doneCount(x)<TABS.length);
+  return u&&{name:'unit',id:u.id,tab:TABS.find(k=>!isDone(u,k))};
+}
+/* trail mirrors the browser history, so ‹ and the phone's back gesture agree */
+const trail=[];let at=0;
+function go(v){
+  const swap=v.name===view.name&&(v.name==='unit'||v.id===view.id),i=swap?at:at+1;
+  view=v;try{history[swap?'replaceState':'pushState']({view:v,i},'');at=i;trail[at]=v;trail.length=at+1}catch(e){}
+  render();window.scrollTo(0,0);
+}
+function back(){
+  const p=parentView(),prev=trail[at-1];
+  if(prev&&prev.name===p.name&&prev.id===p.id){history.back();return}
+  view=p;try{history.replaceState({view:p,i:at},'');trail[at]=p}catch(e){}
+  render();window.scrollTo(0,0);
+}
+const parentView=()=>view.name==='talk'?{name:'talks'}:view.name==='unit'?{name:'level',id:view.id[0]}:view.name==='exam'?{name:'level',id:view.id}:{name:'home'};
+function foot(){$('#foot').textContent=pick(PROFILES[prof].label)+': '+(col&&cloudOK?t('cloud'):t('local'))}
+function render(){
+  const ids=Object.keys(PROFILES);
+  $('#profs').innerHTML=ids.length<2?`<b>${pick(PROFILES[prof].label)}</b>`:ids.map(id=>`<button data-p="${id}" class="${id===prof?'on':''}" aria-pressed="${id===prof}">${pick(PROFILES[id].label)}</button>`).join('');
+  on('#profs button',b=>{if(b.dataset.p!==prof)setProfile(b.dataset.p)},document);
+  $('#bk').hidden=view.name==='home'||view.name==='login';
+  app.className=view.id?'l'+view.id[0]:'';document.body.classList.toggle('intalk',view.name==='talk');
+  ({home,level,unit,exam,placement,talks,talk,login})[view.name]();foot();
+}
+function progress(l){const d=l.units.filter(unitDone).length;return{d,n:l.units.length,p:Math.round(d/l.units.length*100)}}
+const bar=(n,of)=>`<div class="bar" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${of}"><i style="width:${Math.round(n/of*100)}%"></i></div>`;
+function home(){
+  const all=ALL(),done=all.filter(unitDone).length,words=Object.values(P.known).filter(Boolean).length,next=continueTarget();
+  const fresh=!all.some(u=>doneCount(u));
+  const card=l=>{const g=progress(l),x=P.q['exam-'+l.id];return`<button class="level l${l.id}" data-id="${l.id}"><span class="letter">${l.letter}</span><span class="grow"><b>${l.nick}</b><span class="mute small">${pick(l.desc)}</span>${bar(g.d,g.n)}<span class="small">${g.d}/${g.n} ${t('units')}${x>=70?' · 🏅 '+x:''}</span></span></button>`};
+  let hero=`<div class="card"><h2>${t('allDone')}</h2></div>`;
+  if(next){const u=unitOf(next.id),l=levelOf(next.id);hero=`<div class="card hero l${l.id}"><p class="mute small">${l.nick} · ${ICON[next.tab]} ${t(next.tab)}</p><h2>${esc(pick(u.t))}</h2>${fresh?`<p class="small">${t('how')}</p>`:bar(doneCount(u),TABS.length)}<div class="row"><button class="primary wide" id="go">${fresh?t('start'):t('cont')} ›</button></div></div>`}
+  app.innerHTML=`<h1>${t('hello')}</h1><div class="stats"><div><b>🔥 ${streak()}</b><span>${t('streak')}</span></div><div><b>${done}/${all.length}</b><span>${t('doneUnits')}</span></div><div><b>${words}</b><span>${t('words')}</span></div></div>${hero}
+  <button class="card talkcard" id="tk">${AVATAR}<span class="grow"><b>Поговорить с Бьянкой</b><span class="mute small">Учительница ведёт с тобой диалоги на иврите: кафе, врач, собеседование…</span><span class="small">${DIALOGS.filter(talkDone).length}/${DIALOGS.length} разговоров</span></span><span class="mute">›</span></button>
+  <h3>${t('beginners')}</h3><div class="levels">${LEVELS.slice(0,2).map(card).join('')}</div><h3>${t('advanced')}</h3><div class="levels">${LEVELS.slice(2).map(card).join('')}</div>
+  <div class="row"><button class="wide" id="pl">🎯 ${t('placement')}</button></div><div class="row center">${apiOn()?(auth?`<button class="link" id="lo">Выйти (${esc(auth.user)})</button>`:`<button class="link" id="li">Войти в аккаунт</button>`):''}<button class="link" id="rs">${t('reset')}</button></div>`;
+  on('.level',b=>go({name:'level',id:b.dataset.id}));
+  if(next)$('#go').onclick=()=>go(next);
+  $('#tk').onclick=()=>go({name:'talks'});
+  $('#pl').onclick=()=>go({name:'placement'});
+  const lo=$('#lo'),li=$('#li');
+  if(lo)lo.onclick=()=>{auth=null;col=null;cloudOK=false;try{localStorage.removeItem(AKEY);localStorage.removeItem(SKIP)}catch(e){}go({name:'login'})};
+  if(li)li.onclick=()=>go({name:'login'});
+  let armed=false;$('#rs').onclick=e=>{if(!armed){armed=true;e.target.textContent=t('sure');return}P=data[prof]=clean(null);save();render()};
+}
+function level(){
+  const l=levelOf(view.id),g=progress(l),x=P.q['exam-'+l.id];
+  app.innerHTML=`<h1>${l.letter} · ${l.nick}</h1><p class="mute">${pick(l.desc)}</p>${bar(g.d,g.n)}<p class="small mute">${g.d} ${t('of')} ${g.n} ${t('units')}</p><div class="units">${l.units.map((u,i)=>`<button class="unit ${unitDone(u)?'done':''}" data-id="${u.id}"><span class="num">${unitDone(u)?'✓':i+1}</span><span class="grow">${esc(pick(u.t))}<span class="dots">${TABS.map(k=>`<i class="${isDone(u,k)?'f':''}"></i>`).join('')}</span></span><span class="mute">›</span></button>`).join('')}</div>
+  ${DIALOGS.filter(d=>d.lv===l.id).map(d=>`<button class="card talkcard" data-d="${d.id}">${AVATAR}<span class="grow"><b>${d.icon} ${esc(d.t)}</b><span class="mute small">Разговор с Бьянкой${talkDone(d)?' · ✓':''}</span></span><span class="mute">›</span></button>`).join('')}
+  <div class="card"><h2>🏅 ${t('exam')}</h2><p class="mute">${t('examSub')}${x!=null?' · '+t('best')+': '+x:''}</p><button class="primary wide" id="ex">${t('exam')}</button></div>`;
+  on('.unit',b=>{const u=unitOf(b.dataset.id);go({name:'unit',id:u.id,tab:TABS.find(k=>!isDone(u,k))||'lesson'})});
+  $('#ex').onclick=()=>go({name:'exam',id:l.id});
+  on('[data-d]',b=>go({name:'talk',id:b.dataset.d}));
+}
+function unit(){
+  const u=unitOf(view.id);write(lastKey(),u.id);
+  app.innerHTML=`<h1>${esc(pick(u.t))}</h1><nav class="steps">${TABS.map(k=>`<button data-k="${k}" class="${view.tab===k?'on':''}${isDone(u,k)?' ok':''}" aria-label="${t(k)}"><span>${ICON[k]}</span>${SHORT[k]||t(k)}</button>`).join('')}</nav><div id="body"></div>`;
+  on('.steps button',b=>go({name:'unit',id:u.id,tab:b.dataset.k}));
+  const body=$('#body');
+  if(view.tab==='lesson')lesson(body,u);
+  if(view.tab==='cards')cards(body,u);
+  if(view.tab==='quiz')runQuiz(body,u.q,n=>{P.q[u.id]=Math.max(P.q[u.id]||0,n);touch();refreshSteps(u)},u.id);
+  if(view.tab==='order')order(body,u);
+  if(view.tab==='match')match(body,u);
+  if(view.tab==='type')typing(body,u);
+}
+function refreshSteps(u){app.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('ok',isDone(u,b.dataset.k)))}
+function mark(u,k){P.done[u.id+k]=true;touch();refreshSteps(u)}
+/* the one obvious thing to do after an activity */
+function following(u,tab){
+  const i=TABS.indexOf(tab);
+  if(i<TABS.length-1)return{view:{name:'unit',id:u.id,tab:TABS[i+1]},label:t('nextStep')+': '+t(TABS[i+1])};
+  const all=ALL(),n=all[all.indexOf(u)+1];
+  return n?{view:{name:'unit',id:n.id,tab:'lesson'},label:t('nextUnit')}:{view:{name:'home'},label:t('toHome')};
+}
+function finished(el,u,tab,title){
+  const f=following(u,tab);
+  el.innerHTML=`<div class="card"><h2>${title}</h2><div class="row"><button class="primary wide" id="fw">${f.label} ›</button></div><div class="row center"><button id="ag">↻ ${t('again')}</button></div></div>`;
+  $('#fw').onclick=()=>go(f.view);$('#ag').onclick=()=>go({...view});
+}
+function lesson(el,u){
+  el.innerHTML=`<div class="card"><p>${ru(pick(u.x))}</p>${u.abc?`<div class="letters">${ABC.map(a=>`<button data-say="${a[1]}"><b>${a[0]}</b><span>${a[3]}</span><span class="he">${a[1]}</span><span class="mute small" dir="ltr">${a[2]}</span></button>`).join('')}</div>`:''}${u.tb?`<div class="scroll"><table>${u.tb.map(r=>`<tr>${r.map(c=>`<td dir="auto">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}</div>
+  <div class="card"><h2>${t('examples')}</h2>${u.e.map(e=>`<div class="ex">${sayBtn(e[0])}<div>${he(e[0])}<br><span class="mute small"><bdi dir="ltr">${esc(tr(e[1]))}</bdi></span></div></div>`).join('')}</div>
+  <div class="card"><h2>${t('vocab')}</h2>${u.w.map(w=>`<div class="ex">${sayBtn(w[0])}<div class="grow">${he(w[3]||w[0])}</div><span class="mute"><bdi dir="ltr">${esc(tr(w[1]))}</bdi></span></div>`).join('')}</div>
+  <button class="primary wide" id="nx">${following(u,'lesson').label} ›</button>`;
+  $('#nx').onclick=()=>{mark(u,'lesson');go(following(u,'lesson').view)};
+}
+function cards(el,u){
+  const queue=u.w.slice().sort((a,b)=>(P.known[u.id+a[0]]?1:0)-(P.known[u.id+b[0]]?1:0)),again=new Set();let i=0;
+  function show(){
+    const cnt=u.w.filter(w=>P.known[u.id+w[0]]).length;
+    if(i>=queue.length){mark(u,'cards');finished(el,u,'cards',`${t('known')}: ${cnt}/${u.w.length}`);return}
+    const w=queue[i];let flipped=false;
+    el.innerHTML=`<div class="card">${bar(i,queue.length)}<p class="mute small">${i+1}/${queue.length} · ${t('known')}: ${cnt}</p><button class="flash" id="fl"></button><div class="row center">${sayBtn(w[0])}</div><div class="row"><button id="no">🤔 ${t('dont')}</button><button class="primary" id="yes">👍 ${t('know')}</button></div></div>`;
+    const face=()=>{$('#fl').innerHTML=(flipped?`<span class="big"><bdi dir="ltr">${esc(tr(w[1]))}</bdi></span>`:he(w[3]||w[0],'big'))+`<span class="mute small">${t('flip')}</span>`};face();
+    $('#fl').onclick=()=>{flipped=!flipped;face()};
+    /* a word marked "not yet" comes back once at the end of the round */
+    const ans=k=>{P.known[u.id+w[0]]=k;if(!k&&!again.has(w)){again.add(w);queue.push(w)}touch();i++;show()};
+    $('#yes').onclick=()=>ans(true);$('#no').onclick=()=>ans(false);
+  }
+  show();
+}
+const answerSentence=q=>{const parts=q[0].split('\n'),h=parts[parts.length-1],right=q[1][0];return h.includes('___')?h.replace(/_+/,right).replace(/\s*\(.*?\)/,''):right};
+/* Multiple choice engine, used by unit quiz, level exam and placement */
+function runQuiz(el,list,onEnd,unitId,custom){
+  const qs=shuffle(list);let i=0,ok=0;const results=[];
+  function show(){
+    const q=qs[i],right=q[1][0],parts=q[0].split('\n'),heq=parts[parts.length-1];
+    el.innerHTML=`<div class="card" data-q="${esc(q[0])}">${bar(i,qs.length)}<p class="mute small">${i+1}/${qs.length}</p>${parts.length>1?`<h2>${esc(parts[0])}</h2>`:''}${heq?`<div class="big he" lang="he">${esc(heq)}</div>`:''}<div class="opts">${shuffle(q[1]).map(o=>`<button class="he" lang="he" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
+    on('.opts button',b=>{
+      const good=b.dataset.o===right;if(good)ok++;results.push({q,good});
+      el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(!custom&&x.dataset.o===right)x.classList.add('right')});
+      if(custom)b.classList.add('sel');else if(!good)b.classList.add('wrong');
+      $('#fb').innerHTML=(custom?'':`<div class="fb ${good?'ok':'no'}"><b>${good?t('correct'):t('wrong')+' '+he(right)}</b><br><bdi dir="ltr">${ru(tr(q[2]))}</bdi></div>`)+`<div class="row">${custom?'':sayBtn(answerSentence(q))}${!good&&unitId&&!custom?`<button id="rv">📖 ${t('review')}</button>`:''}<button class="primary" id="nx">${i+1<qs.length||custom?t('next'):t('finish')} ›</button></div>`;
+      $('#nx').onclick=()=>{i++;if(i<qs.length){show();el.scrollIntoView({block:'nearest'})}else end()};
+      const rv=$('#rv');if(rv)rv.onclick=()=>go({name:'unit',id:unitId,tab:'lesson'});
+      $('#nx').scrollIntoView({block:'nearest'});
+    },el);
+  }
+  function end(){
+    const n=Math.round(ok/qs.length*100);
+    if(custom){custom(results);return}
+    onEnd(n);
+    const wrong=results.filter(r=>!r.good),pass=n>=70;
+    const f=unitId&&pass?following(unitOf(unitId),'quiz'):null;
+    el.innerHTML=`<div class="card"><h2>${pass?'🎉':'💪'} ${t('score')}: ${n}</h2><p>${pass?t('passed'):t('failed')}</p><div class="row">${f?`<button class="primary wide" id="fw">${f.label} ›</button>`:`<button class="primary wide" id="ag">↻ ${t('again')}</button>`}</div><div class="row center">${f?`<button id="ag">↻ ${t('again')}</button>`:''}<button id="bl">${t('toLevel')}</button></div></div>
+    ${wrong.length?`<div class="card"><h2>${t('mistakes')}</h2>${wrong.map(r=>`<div class="ex">${sayBtn(answerSentence(r.q))}<div>${he(answerSentence(r.q))}<br><span class="mute small"><bdi dir="ltr">${ru(tr(r.q[2]))}</bdi></span></div></div>`).join('')}</div>`:''}`;
+    if(f)$('#fw').onclick=()=>go(f.view);
+    $('#ag').onclick=()=>go({...view});$('#bl').onclick=()=>go({name:'level',id:view.id[0]});
+    window.scrollTo(0,0);
+  }
+  show();
+}
+function exam(){
+  const l=levelOf(view.id);
+  /* spread questions across all units: shuffle inside each unit, then take in turns */
+  const pools=shuffle(l.units).map(u=>shuffle(u.q)),qs=[];
+  for(let r=0;qs.length<10;r++)for(const p of pools)if(qs.length<10&&p[r])qs.push(p[r]);
+  app.innerHTML=`<h1>🏅 ${t('exam')} · ${l.nick}</h1><div id="body"></div>`;
+  runQuiz($('#body'),qs,n=>{P.q['exam-'+l.id]=Math.max(P.q['exam-'+l.id]||0,n);touch()});
+}
+/* Adaptive: 4 questions per level, move up while at least 3 are correct */
+function placement(){
+  app.innerHTML=`<h1>🎯 ${t('placement')}</h1><p class="mute" id="stage"></p><div id="body"></div>`;
+  const scores=[];
+  function stage(i){
+    const l=LEVELS[i],qs=shuffle(l.units.filter(u=>!u.abc).flatMap(u=>u.q)).slice(0,4);
+    $('#stage').textContent=`${t('stage')} ${i+1} ${t('of')} ${LEVELS.length}: ${l.nick}`;
+    $('#body').className='l'+l.id;
+    runQuiz($('#body'),qs,null,null,res=>{
+      const c=res.filter(r=>r.good).length;scores.push(c);
+      if(c>=3&&i+1<LEVELS.length){stage(i+1);return}
+      $('#stage').textContent='';
+      $('#body').innerHTML=`<div class="card">${scores.map((n,k)=>`<p>${LEVELS[k].nick}: ${n}/4</p>`).join('')}<h2>${c<3?t('rec')+' '+l.nick:t('top')}</h2><button class="primary wide" id="gl">${t('go')} ›</button></div>`;
+      $('#gl').onclick=()=>go({name:'level',id:l.id});
+    });
+  }
+  stage(0);
+}
+function order(el,u){
+  let i=0;
+  function show(){
+    const s=u.o[i],words=s[0].split(' ');let bank=shuffle(words.map((w,k)=>({w,k})));
+    if(bank.map(x=>x.w).join(' ')===s[0])bank.reverse();
+    const chosen=[];let solved=false;
+    function draw(msg=''){
+      el.innerHTML=`<div class="card">${bar(i,u.o.length)}<p class="mute small">${i+1}/${u.o.length} · ${t('build')}</p><h2><bdi dir="ltr">${esc(tr(s[1]))}</bdi></h2><div class="slot">${chosen.map((x,n)=>`<button class="he" data-n="${n}">${esc(x.w)}</button>`).join('')}</div><div class="bank">${bank.filter(x=>!chosen.includes(x)).map(x=>`<button class="he" data-k="${x.k}">${esc(x.w)}</button>`).join('')}</div>${msg}<div class="row">${solved?`${sayBtn(s[0])}<button class="primary" id="nx">${i+1<u.o.length?t('next'):t('finish')} ›</button>`:`<button id="cl">${t('clear')}</button><button class="primary" id="ck" ${chosen.length<words.length?'disabled':''}>${t('check')}</button>`}</div></div>`;
+      if(solved){$('#nx').onclick=()=>{i++;if(i<u.o.length)show();else{mark(u,'order');finished(el,u,'order',t('stepDone'))}};return}
+      on('.bank button',b=>{chosen.push(bank.find(x=>x.k==b.dataset.k));draw()},el);
+      on('.slot button',b=>{chosen.splice(+b.dataset.n,1);draw()},el);
+      $('#cl').onclick=()=>{chosen.length=0;draw()};
+      $('#ck').onclick=()=>{const a=chosen.map(x=>x.w).join(' ');if(a===s[0]||a===s[3]){solved=true;draw(`<div class="fb ok">${t('correct')}</div>`)}else draw(`<div class="fb no">${t('wrong')} ${he(s[0])}</div>`)};
+    }
+    draw();
+  }
+  show();
+}
+function match(el,u){
+  const set=shuffle(u.w).slice(0,6),left=shuffle(set.map((w,k)=>k)),right=shuffle(set.map((w,k)=>k));
+  el.innerHTML=`<div class="card"><p class="mute small">${t('matchT')}</p><div class="pairs"><div>${left.map(k=>`<button class="he" data-s="h" data-k="${k}">${esc(set[k][3]||set[k][0])}</button>`).join('')}</div><div>${right.map(k=>`<button data-s="t" data-k="${k}"><bdi dir="ltr">${esc(tr(set[k][1]))}</bdi></button>`).join('')}</div></div><div id="fb"></div></div>`;
+  let sel=null,remaining=set.length;
+  on('.pairs button',b=>{
+    el.querySelectorAll('.wrong').forEach(x=>x.classList.remove('wrong'));
+    if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');if(b.dataset.s==='h')say(set[b.dataset.k][0]);return}
+    sel.classList.remove('sel');
+    if(sel.dataset.k===b.dataset.k){[sel,b].forEach(x=>{x.classList.add('right');x.disabled=true});if(--remaining===0){mark(u,'match');const f=following(u,'match');$('#fb').innerHTML=`<div class="fb ok">${t('stepDone')}</div><div class="row"><button id="ag">↻ ${t('again')}</button><button class="primary" id="fw">${f.label} ›</button></div>`;$('#ag').onclick=()=>go({...view});$('#fw').onclick=()=>go(f.view);$('#fw').scrollIntoView({block:'nearest'})}}
+    else [sel,b].forEach(x=>x.classList.add('wrong'));
+    sel=null;
+  },el);
+}
+const norm=s=>s.replace(/[֑-ׇ]/g,'').replace(/\s+/g,' ').trim();
+function typing(el,u){
+  const set=shuffle(u.w).slice(0,5);let i=0,ok=0;
+  function show(){
+    if(i>=set.length){if(ok>=4){mark(u,'type');finished(el,u,'type',`${t('score')}: ${ok}/${set.length} 🎉`)}else{el.innerHTML=`<div class="card"><h2>${t('score')}: ${ok}/${set.length}</h2><p>${t('failed')}</p><button class="primary wide" id="ag">↻ ${t('again')}</button></div>`;$('#ag').onclick=()=>go({...view})}return}
+    const w=set[i];let answered=false,hints=0;
+    el.innerHTML=`<div class="card">${bar(i,set.length)}<p class="mute small">${i+1}/${set.length} · ${t('typeT')}</p><h2><bdi dir="ltr">${esc(tr(w[1]))}</bdi></h2><input id="in" lang="he" inputmode="none" autocomplete="off" aria-label="${t('typeT')}"><div class="kb">${['קראטוןםפ','שדגכעיחלךף','זסבהנמצתץ'].map(r=>`<div>${[...r].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div>`).join('')}<div><button class="w" data-c=" ">${t('space')}</button><button class="w" id="del" aria-label="Стереть">⌫</button></div></div><div id="fb" aria-live="polite"></div><div class="row"><button id="hn">💡 ${t('hint')}</button><button class="primary" id="ck">${t('check')}</button></div></div>`;
+    const inp=$('#in');
+    on('.kb [data-c]',b=>{if(!answered)inp.value+=b.dataset.c},el);
+    $('#del').onclick=()=>{if(!answered)inp.value=inp.value.slice(0,-1)};
+    /* a hint reveals one more letter, up to half of the word */
+    $('#hn').onclick=()=>{if(answered)return;hints=Math.min(hints+1,Math.ceil(w[0].length/2));inp.value=w[0].slice(0,hints)};
+    const check=()=>{
+      if(answered){i++;show();return}
+      if(!norm(inp.value))return;
+      answered=true;inp.readOnly=true;$('#hn').disabled=true;const good=norm(inp.value)===norm(w[0]);if(good)ok++;
+      $('#fb').innerHTML=`<div class="fb ${good?'ok':'no'}">${good?t('correct'):t('wrong')+' '+he(w[0])} ${sayBtn(w[0])}</div>`;
+      $('#ck').textContent=(i+1<set.length?t('next'):t('finish'))+' ›';$('#ck').scrollIntoView({block:'nearest'});
+    };
+    $('#ck').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};
+  }
+  show();
+}
+
+/* ---------- Teacher Mira ---------- */
+const AVATAR=`<svg class="av" viewBox="0 0 120 120" aria-hidden="true">
+<circle cx="60" cy="60" r="58" class="avbg"/>
+<path d="M22 62Q18 102 34 110L86 110Q102 102 98 62Q96 22 60 22Q24 22 22 62Z" fill="#4a2c1d"/>
+<rect x="52" y="82" width="16" height="16" fill="#e9b996"/>
+<path d="M20 120Q26 96 60 94Q94 96 100 120Z" class="avtop"/>
+<ellipse cx="60" cy="60" rx="26" ry="30" fill="#f3cdb0"/>
+<path d="M33 56Q36 26 62 27Q88 28 88 58Q80 40 62 39Q44 39 33 56Z" fill="#4a2c1d"/>
+<circle cx="34.5" cy="70" r="2.3" fill="#e0b13d"/><circle cx="85.5" cy="70" r="2.3" fill="#e0b13d"/>
+<path class="brl" d="M44 50Q50 46.5 55 49.5" stroke="#4a2c1d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path class="brr" d="M65 49.5Q70 46.5 76 50" stroke="#4a2c1d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<g class="eyes"><ellipse cx="50" cy="58" rx="3" ry="3.7" fill="#2b1d16"/><ellipse cx="70" cy="58" rx="3" ry="3.7" fill="#2b1d16"/></g>
+<circle cx="45" cy="69" r="4.5" fill="#f19a94" opacity=".45"/><circle cx="75" cy="69" r="4.5" fill="#f19a94" opacity=".45"/>
+<path d="M60 60Q57.5 67 61 68" stroke="#c9906f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path class="ms" d="M51 75Q60 82.5 69 75" stroke="#b4474f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path class="mf" d="M53 78Q60 75.5 67 78" stroke="#b4474f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<ellipse class="mo" cx="60" cy="77" rx="6" ry="4.2" fill="#8e2f3a"/>
+</svg>`;
+function sayP(s){s=plain(s);
+  const est=new Promise(r=>setTimeout(r,Math.max(1100,s.length*85)));
+  let p;
+  if(useCloud())p=cloudVoice.speak(s,{language:'he',rate:.8,voice:'airy'}).catch(e=>{if(e&&e.code==='not_granted'){cloudVoice=null;voiceUI()}return heVoice?localP(s):est});
+  else p=heVoice?localP(s):est;
+  return Promise.race([p,new Promise(r=>setTimeout(r,20000))]);
+}
+function localP(s){return new Promise(r=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.voice=heVoice;u.lang=heVoice.lang;u.rate=.8;u.pitch=1.05;u.onend=u.onerror=()=>r();speechSynthesis.speak(u)}catch(e){r()}})}
+function voicePicker(){
+  const opts=heVoices.map(v=>[v.name,v.name]);if(cloudVoice)opts.push(['claude','Голос Claude']);
+  if(opts.length<2)return'<span id="vp"></span>';
+  const cur=useCloud()?'claude':heVoice&&heVoice.name;
+  return`<div class="row" id="vp"><label class="small mute" for="vsel">Голос Бьянки:</label><select id="vsel">${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===cur?'selected':''}>${esc(o[1])}</option>`).join('')}</select><button id="vtest">🔊 Проверить</button></div>`;
+}
+function bindPicker(){const sel=$('#vsel');if(!sel)return;
+  sel.onchange=()=>{write(VKEY,sel.value);findVoice();bindPicker()};
+  $('#vtest').onclick=()=>say('שלום, אני ביאנקה. נעים להכיר!')}
+/* without vowel marks שלך/לך are often read as masculine; spell them as they sound */
+const fem=s=>plain(s).replace(/(^|[^\u05D0-\u05EA])(ש?)לך(?![\u05D0-\u05EA])/g,(m,a,b)=>a+b+'לאך');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const FINALS={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+const letters=x=>plain(x).replace(/[^\u05D0-\u05EA ]/g,'').replace(/[ךםןףץ]/g,c=>FINALS[c]).replace(/\s+/g,' ').trim();
+function sim(a,b){a=letters(a);b=letters(b);if(!a||!b)return 0;if(a===b)return 1;
+  const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return 1-d[m][n]/Math.max(m,n)}
+const talkDone=d=>!!P.done['talk-'+d.id];
+function talks(){
+  app.innerHTML=`<div class="teacher">${AVATAR}<div class="bubble"><b>${TEACHER}</b><p>Привет! Я твоя учительница. Выбери разговор, и мы поговорим на иврите. Отвечай голосом 🎤 или нажимая на фразу.</p></div></div>${voicePicker()}
+  ${LEVELS.map(l=>`<h3>${l.letter} · ${l.nick}</h3><div class="units l${l.id}">${DIALOGS.filter(d=>d.lv===l.id).map(d=>`<button class="unit ${talkDone(d)?'done':''}" data-d="${d.id}"><span class="num">${talkDone(d)?'✓':d.icon}</span><span class="grow">${esc(d.t)}</span><span class="mute">›</span></button>`).join('')}</div>`).join('')}`;
+  on('[data-d]',b=>go({name:'talk',id:b.dataset.d}));bindPicker();
+}
+function talk(){
+  const d=DIALOGS.find(x=>x.id===view.id),run=view.run=(view.run||0)+1;
+  app.innerHTML=`<h1>${d.icon} ${esc(d.t)}</h1><div class="teacher stick">${AVATAR}<div class="bubble" id="tb"></div></div><div class="chat" id="log"></div><div id="opts"></div>`;
+  const av=app.querySelector('.av'),tb=$('#tb'),log=$('#log'),box=$('#opts');
+  const alive=()=>view.name==='talk'&&view.run===run;
+  const mood=m=>{av.classList.remove('happy','oops');if(m)av.classList.add(m)};
+  async function speak(heS,ruS,extra=''){
+    tb.innerHTML=`<b>${TEACHER}</b>${extra}<div class="he big2">${esc(heS)}</div><div class="mute small"><bdi dir="ltr">${esc(ruS)}</bdi></div><button class="say" data-say="${esc(fem(heS))}" aria-label="Повторить">🔊</button>`;
+    av.classList.add('talking');await sayP(fem(heS));if(alive())av.classList.remove('talking');
+  }
+  const addLog=(who,heS,ruS)=>{log.insertAdjacentHTML('beforeend',`<div class="msg ${who}"><span class="he">${esc(heS)}</span><span class="mute small"><bdi dir="ltr">${esc(ruS)}</bdi></span></div>`)};
+  async function step(i,praise){
+    box.innerHTML='';
+    if(i>=d.s.length){
+      P.done['talk-'+d.id]=true;touch();mood('happy');
+      await speak((praise?praise+' ':'')+d.end[0],(praise?PRAISE_RU[praise]+' ':'')+d.end[1]);if(!alive())return;
+      const n=DIALOGS[DIALOGS.indexOf(d)+1];
+      box.innerHTML=`<div class="card"><h2>🎉 Разговор окончен!</h2><div class="row">${n?`<button class="primary wide" id="nd">Следующий разговор: ${esc(n.t)} ›</button>`:''}</div><div class="row center"><button id="ag">↻ ${t('again')}</button><button id="al">Все разговоры</button></div></div>`;
+      if(n)$('#nd').onclick=()=>go({name:'talk',id:n.id});$('#ag').onclick=()=>go({name:'talk',id:d.id});$('#al').onclick=()=>go({name:'talks'});
+      box.scrollIntoView({block:'nearest'});return;
+    }
+    const s=d.s[i];mood(praise?'happy':'');
+    if(i>0)addLog('t',d.s[i-1].t[0],d.s[i-1].t[1]);
+    const pr=praise?`<span class="praise">${esc(praise)} · ${PRAISE_RU[praise]}</span>`:'';
+    await speak((praise?praise+' ':'')+s.t[0],s.t[1],pr);if(!alive())return;
+    mood('');
+    box.innerHTML=`<p class="mute small">Твой ответ:</p>${SR?'<button class="primary wide" id="mic">🎤 Ответить голосом</button><div id="heard" aria-live="polite"></div>':''}<div class="replies">${shuffle(s.o).map(o=>`<button data-r="${s.o.indexOf(o)}"><span class="he">${esc(o[0])}</span><span class="mute small"><bdi dir="ltr">${esc(o[1])}</bdi></span></button>`).join('')}</div><div id="hint" aria-live="polite"></div>`;
+    on('.replies button',async b=>{
+      const o=s.o[+b.dataset.r];
+      if(o[2]){box.querySelectorAll('.replies button').forEach(x=>x.disabled=true);b.classList.add('right');addLog('s',o[0],o[1]);
+        await new Promise(r=>setTimeout(r,350));if(alive())step(i+1,pick(PRAISE));return}
+      b.classList.add('wrong');b.disabled=true;mood('oops');
+      $('#hint').innerHTML=`<div class="fb no">💡 ${esc(o[3])}</div>`;
+      av.classList.add('talking');await sayP('כמעט. נסי שוב.');if(alive()){av.classList.remove('talking')}
+    },box);
+    const mic=$('#mic'),heard=$('#heard');
+    if(mic)mic.onclick=()=>{
+      let rec,got=false;try{rec=new SR()}catch(e){mic.hidden=true;return}
+      rec.lang='he-IL';rec.interimResults=false;rec.maxAlternatives=5;
+      mic.disabled=true;mic.textContent='🎙️ Говори…';heard.innerHTML='';
+      rec.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);let best=-1,bs=0;
+        for(const a of alts)s.o.forEach((o,k)=>{const sc=sim(a,o[0]);if(sc>bs){bs=sc;best=k}});
+        const btn=best>=0&&box.querySelector(`[data-r="${best}"]`);
+        if(bs>=.6&&btn&&!btn.disabled){heard.innerHTML=`<p class="mute small">Ты сказала: <span class="he">${esc(alts[0])}</span></p>`;btn.click()}
+        else heard.innerHTML=`<div class="fb no">Не расслышала${alts[0]?': <span class="he">'+esc(alts[0])+'</span>':''}. Попробуй ещё раз или нажми на ответ.</div>`};
+      rec.onerror=e=>{got=true;heard.innerHTML=`<div class="fb no">${e.error==='not-allowed'||e.error==='service-not-allowed'?'Нет доступа к микрофону. Разреши его в настройках браузера.':'Не получилось распознать. Попробуй ещё раз.'}</div>`};
+      rec.onend=()=>{mic.disabled=false;mic.textContent='🎤 Ответить голосом';if(!got)heard.innerHTML='<div class="fb no">Ничего не услышала. Попробуй ещё раз.</div>'};
+      try{if('speechSynthesis' in window)speechSynthesis.cancel();rec.start();setTimeout(()=>{if(mic.disabled){try{rec.abort()}catch(e){}rec.onend()}},12000)}catch(e){mic.disabled=false;mic.textContent='🎤 Ответить голосом'}
+    };
+    box.scrollIntoView({block:'nearest'});
+  }
+  step(0);
+}
+
+function login(){
+  app.innerHTML=`<div class="teacher">${AVATAR}<div class="bubble"><b>${TEACHER}</b><p>Привет! Войди, чтобы прогресс сохранялся и был доступен на любом устройстве.</p></div></div>
+  <form class="card login" id="lf"><label for="lu">Имя пользователя</label><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+  <label for="lp">Пароль</label><input id="lp" type="password" autocomplete="current-password" required><div id="le" aria-live="polite"></div>
+  <button class="primary wide" id="lb">Войти</button></form><div class="row center"><button class="link" id="skip">Продолжить без входа</button></div>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#lb'),err=$('#le');b.disabled=true;b.textContent='Вхожу…';err.innerHTML='';
+    try{const r=await api({action:'login',user:$('#lu').value.trim(),password:$('#lp').value});
+      if(r.token){auth={token:r.token,user:r.user};try{localStorage.setItem(AKEY,JSON.stringify(auth));localStorage.removeItem(SKIP)}catch(e){}startRemote();go({name:'home'});return}
+      err.innerHTML=`<div class="fb no">${r.error==='locked'?'Слишком много попыток. Попробуй через 15 минут.':r.error==='auth'?'Неверное имя пользователя или пароль.':'Ошибка сервера. Попробуй позже.'}</div>`}
+    catch(x){err.innerHTML='<div class="fb no">Нет связи с сервером. Проверь интернет.</div>'}
+    b.disabled=false;b.textContent='Войти'};
+  $('#skip').onclick=()=>{try{localStorage.setItem(SKIP,'1')}catch(e){}go({name:'home'})};
+}
+/* ---------- Boot ---------- */
+$('#home').onclick=()=>go({name:'home'});
+$('#bk').onclick=back;
+/* the phone's back gesture returns to the previous screen inside the lomda */
+window.addEventListener('popstate',e=>{const st=e.state&&e.state.view?e.state:{view:{name:'home'},i:0};view=st.view;at=st.i;render();window.scrollTo(0,0)});
+if(apiOn()){if(auth)startRemote();else if(!read(SKIP))view={name:'login'}}
+try{history.replaceState({view,i:0},'');trail[0]=view}catch(e){}
+voiceUI();findVoice();render();
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(isProfile(h)&&h!==prof)setProfile(h)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+(async()=>{if(!window.claude)return;
+  claude.use('tts').then(x=>{cloudVoice=x;findVoice();voiceUI()}).catch(()=>{});
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const id=db&&user&&await user.id();if(!id)return;
+    col=db.collection('data/users/'+id);sync(prof);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
