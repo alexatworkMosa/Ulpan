@@ -1144,7 +1144,7 @@ function talk(){
     }
     const s=d.s[i];mood(praise?'happy':'');
     if(i>0)addLog('t',d.s[i-1].t[0],d.s[i-1].t[1]);
-    const pr=praise?`<span class="praise">${esc(praise)} · ${PRAISE_RU[praise]}</span>`:'';
+    const pr=praise?`<span class="praise he">${esc(praise)}</span>`:'';
     await speak((praise?praise+' ':'')+s.t[0],s.t[1],pr);if(!alive())return;
     mood('');
     box.innerHTML=`<p class="mute small">Твой ответ:</p><div class="replies">${shuffle(s.o).map(o=>`<button data-r="${s.o.indexOf(o)}"><span class="he">${esc(o[0])}</span><span class="mute small"><bdi dir="ltr">${esc(o[1])}</bdi></span></button>`).join('')}</div><div id="hint" aria-live="polite"></div>`;
